@@ -454,3 +454,71 @@ body {
   margin-top: 25px;
   color: #9296a5;
 }
+
+
+.login-container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.login-form,
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  background: #191d28;
+  border: 1px solid #292e3b;
+  border-radius: 16px;
+}
+
+.login-form p {
+  color: #9296a5;
+}
+
+.login-form input,
+.settings-form input {
+  width: 100%;
+  padding: 12px;
+  color: white;
+  background: #242838;
+  border: 1px solid #383e50;
+  border-radius: 8px;
+}
+
+.settings-form {
+  max-width: 420px;
+  margin-top: 30px;
+}
+
+.settings-form label {
+  color: #b6bac9;
+}
+
+.logout-section {
+  margin-top: 40px;
+  padding: 22px;
+  background: #191d28;
+  border-radius: 14px;
+}
+
+.logout-section h2 {
+  margin-bottom: 12px;
+}
+
+.logout-btn {
+  margin-top: 18px;
+  padding: 11px 18px;
+  color: white;
+  background: #d94355;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}

@@ -1,18 +1,28 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import DashboardLayout from "./layouts/DashboardLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 import Today from "./pages/Today";
 import MyHabits from "./pages/MyHabits";
 import Stats from "./pages/Stats";
+import Settings from "./pages/Settings";
+import Login from "./pages/Login";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<DashboardLayout />}>
-          <Route path="/" element={<Today />} />
-          <Route path="/habits" element={<MyHabits />} />
-          <Route path="/stats" element={<Stats />} />
+        <Route path="/login" element={<Login />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/" element={<Today />} />
+            <Route path="/habits" element={<MyHabits />} />
+            <Route path="/stats" element={<Stats />} />
+            <Route path="/settings" element={<Settings />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
