@@ -1,12 +1,19 @@
 
-function QuoteCard() {
+function QuoteCard({ quote, loading, error }) {
   return (
     <div className="quote-card">
       <span>❝</span>
-      <h3>
-        Small daily habits lead to big results.
-      </h3>
-      <p>Stay consistent. Keep growing. 🚀</p>
+
+      {loading ? (
+        <p>Loading daily inspiration...</p>
+      ) : error ? (
+        <p>{error}</p>
+      ) : (
+        <>
+          <h3>{quote.quote}</h3>
+          <p>— {quote.author}</p>
+        </>
+      )}
     </div>
   );
 }

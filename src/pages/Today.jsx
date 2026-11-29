@@ -1,5 +1,5 @@
 
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, Archive } from "lucide-react";
 
 import { HabitContext } from "../context/HabitContext";
@@ -10,6 +10,7 @@ import ProgressBar from "../components/ProgressBar";
 import WeekGrid from "../components/WeekGrid";
 import QuoteCard from "../components/QuoteCard";
 import HabitForm from "../components/HabitForm";
+import { getRandomQuote } from "../services/quoteService";
 
 function Today() {
   const {
@@ -22,6 +23,28 @@ function Today() {
 
   const [showForm, setShowForm] = useState(false);
   const [editingHabit, setEditingHabit] = useState(null);
+
+  const [quote, setQuote] = useState(null);
+  const [quoteLoading, setQuoteLoading] = useState(true);
+  const [quoteError, setQuoteError] = useState("");
+
+  useEffect(() => {
+    async function fetchQuote() {
+      try {
+        setQuoteLoading(true);
+        setQuoteError("");
+
+        const data = await getRandomQuote();
+        setQuote(data);
+      } catch (error) {
+        setQuoteError("Quote load nahi ho paya.");
+      } finally {
+        setQuoteLoading(false);
+      }
+    }
+
+    fetchQuote();
+  }, []);
 
   const activeHabits = habits.filter(h => !h.archived);
   const completed = activeHabits.filter(h => h.completed).length;
@@ -92,7 +115,11 @@ function Today() {
 
       <div className="right-widgets">
         <WeekGrid />
-        <QuoteCard />
+        <QuoteCard
+          quote={quote}
+          loading={quoteLoading}
+          error={quoteError}
+        />
       </div>
 
       {showForm && (
