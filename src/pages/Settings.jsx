@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { HabitContext } from "../context/HabitContext";
+import { HabitContext } from "../context/HabitContextValue";
 
 function Settings() {
   const { user, setUser, theme, setTheme } = useContext(HabitContext);
