@@ -1501,3 +1501,103 @@ html[data-theme="dark"] .today-habit-grid .check-btn.completed {
   background: var(--tile-accent, #84bad1);
   color: #1e2032;
 }
+
+
+
+/* Mobile: keep each habit and its action buttons inside one tile. */
+@media (max-width: 768px) {
+  .today-habit-grid .habit-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 10px 10px;
+    border: 1px solid var(--tile-border, #dbeaf3);
+    border-radius: 18px;
+    background: var(--tile-bg, #e7f1f7);
+  }
+
+  .today-habit-grid .habit-row .habit-card {
+    min-height: 132px;
+    padding: 10px 7px 7px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .today-habit-grid .habit-row .habit-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .today-habit-grid .habit-actions {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    position: static;
+    margin: 0;
+    transform: none;
+  }
+
+  .today-habit-grid .habit-actions button {
+    display: grid;
+    width: auto;
+    min-width: 0;
+    height: 34px;
+    flex: 1 1 0;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--tile-accent, #729bb7);
+  }
+
+  .today-habit-grid .habit-actions button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.95);
+    background: #ffffff;
+  }
+
+  .today-habit-grid .habit-actions button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 390px) {
+  .today-habit-grid .habit-row {
+    padding: 10px 8px 8px;
+    gap: 6px;
+  }
+
+  .today-habit-grid .habit-row .habit-card {
+    min-height: 124px;
+  }
+
+  .today-habit-grid .habit-actions {
+    gap: 5px;
+  }
+
+  .today-habit-grid .habit-actions button {
+    height: 31px;
+  }
+}
+
+/* Keep mobile action controls coordinated with dark-mode habit tiles. */
+@media (max-width: 768px) {
+  html[data-theme="dark"] .today-habit-grid .habit-actions button {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--tile-accent, #a8dcff);
+  }
+
+  html[data-theme="dark"] .today-habit-grid .habit-actions button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+}
