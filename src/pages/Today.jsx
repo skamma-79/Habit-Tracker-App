@@ -1,5 +1,5 @@
 import { useContext, useState, useEffect } from "react";
-import { Plus, Pencil, Trash2, Archive } from "lucide-react";
+import { Plus, Pencil, Trash2, Archive, CalendarDays, CheckCircle2, ChartNoAxesColumn, Sprout, Sparkles } from "lucide-react";
 
 import { HabitContext } from "../context/HabitContextValue";
 import Header from "../components/Header";
@@ -81,16 +81,55 @@ function Today() {
 
   return (
     <>
-      <Header />
+      <section className="today-overview-stack" aria-label="Today's dashboard overview">
+        <Header />
 
-      <h1>Today's Overview</h1>
-      <p className="muted">Small steps create big changes.</p>
+        <section className="overview-banner" aria-labelledby="overview-title">
+          <div className="overview-banner-copy">
+            <span className="overview-eyebrow">
+              <Sparkles size={14} aria-hidden="true" />
+              YOUR DAILY PROGRESS
+            </span>
+            <h1 id="overview-title">Today's Overview</h1>
+            <p>Small steps create big changes. Keep going!</p>
+          </div>
 
-      <div className="stats-grid">
-        <StatCard title="Today's Habits" value={todayHabits.length} subtitle="Scheduled for today" />
-        <StatCard title="Completed" value={completed} subtitle="Keep going!" />
-        <StatCard title="Progress" value={`${progress}%`} subtitle="Today's progress" />
-      </div>
+          <div className="overview-art" aria-hidden="true">
+            <span className="overview-art-orbit" />
+            <span className="overview-art-leaf overview-art-leaf-one" />
+            <span className="overview-art-leaf overview-art-leaf-two" />
+            <div className="overview-art-icon">
+              <Sprout size={38} strokeWidth={1.8} />
+            </div>
+            <span className="overview-art-spark overview-art-spark-one">✦</span>
+            <span className="overview-art-spark overview-art-spark-two">✧</span>
+          </div>
+        </section>
+
+        <div className="stats-grid overview-stats-grid" aria-label="Today's habit summary">
+          <StatCard
+            title="Today's Habits"
+            value={todayHabits.length}
+            subtitle="Scheduled for today"
+            icon={CalendarDays}
+            tone="lavender"
+          />
+          <StatCard
+            title="Completed"
+            value={completed}
+            subtitle="Keep going!"
+            icon={CheckCircle2}
+            tone="mint"
+          />
+          <StatCard
+            title="Progress"
+            value={`${progress}%`}
+            subtitle="Today's progress"
+            icon={ChartNoAxesColumn}
+            tone="peach"
+          />
+        </div>
+      </section>
 
       {todayHabits.length > 0 && completed === todayHabits.length && (
         <div className="completion-celebration" role="status">
