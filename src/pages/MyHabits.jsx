@@ -6,6 +6,7 @@ import { HabitContext } from "../context/HabitContextValue";
 import HabitForm from "../components/HabitForm";
 import ConfirmModal from "../components/ConfirmModal";
 import EmptyState from "../components/EmptyState";
+import { getHabitColorClass } from "../utils/habitColor";
 
 function MyHabits() {
   const { habits, saveHabit, archiveHabit, updateHabit, deleteHabit } =
@@ -34,7 +35,7 @@ function MyHabits() {
 
   function renderHabit(habit) {
     return (
-      <div className="habit-row" key={habit.id}>
+      <div className={`habit-row habit-tone ${getHabitColorClass(habit.id)}`} key={habit.id}>
         <div className="habit-card">
           <div className="habit-info">
             <span className="habit-icon">{habit.icon}</span>
