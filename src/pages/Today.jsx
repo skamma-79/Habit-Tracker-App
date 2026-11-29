@@ -125,22 +125,24 @@ function Today() {
             }}
           />
         ) : (
-          todayHabits.map((habit) => (
-            <div className="habit-row" key={habit.id}>
-              <HabitCard habit={habit} onToggle={toggleHabit} />
-              <div className="habit-actions">
-                <button onClick={() => openEdit(habit)} title="Edit" aria-label={`Edit ${habit.name}`}>
-                  <Pencil size={17} />
-                </button>
-                <button onClick={() => archiveHabit(habit.id)} title="Archive" aria-label={`Archive ${habit.name}`}>
-                  <Archive size={17} />
-                </button>
-                <button onClick={() => setHabitToDelete(habit)} title="Delete" aria-label={`Delete ${habit.name}`}>
-                  <Trash2 size={17} />
-                </button>
+          <div className="today-habit-grid">
+            {todayHabits.map((habit) => (
+              <div className="habit-row" key={habit.id}>
+                <HabitCard habit={habit} onToggle={toggleHabit} />
+                <div className="habit-actions">
+                  <button onClick={() => openEdit(habit)} title="Edit" aria-label={`Edit ${habit.name}`}>
+                    <Pencil size={17} />
+                  </button>
+                  <button onClick={() => archiveHabit(habit.id)} title="Archive" aria-label={`Archive ${habit.name}`}>
+                    <Archive size={17} />
+                  </button>
+                  <button onClick={() => setHabitToDelete(habit)} title="Delete" aria-label={`Delete ${habit.name}`}>
+                    <Trash2 size={17} />
+                  </button>
+                </div>
               </div>
-            </div>
-          ))
+            ))}
+          </div>
         )}
       </section>
 
