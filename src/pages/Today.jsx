@@ -14,6 +14,7 @@ import EmptyState from "../components/EmptyState";
 import LoadingSkeleton from "../components/LoadingSkeleton";
 import { getRandomQuote } from "../services/quoteService";
 import { getLocalDateKey } from "../utils/streakCalculator";
+import { getHabitColorClass } from "../utils/habitColor";
 
 function Today() {
   const { habits, saveHabit, deleteHabit, archiveHabit, toggleHabit } =
@@ -166,7 +167,7 @@ function Today() {
         ) : (
           <div className="today-habit-grid">
             {todayHabits.map((habit) => (
-              <div className="habit-row" key={habit.id}>
+              <div className={`habit-row habit-tone ${getHabitColorClass(habit.id)}`} key={habit.id}>
                 <HabitCard habit={habit} onToggle={toggleHabit} />
                 <div className="habit-actions">
                   <button onClick={() => openEdit(habit)} title="Edit" aria-label={`Edit ${habit.name}`}>

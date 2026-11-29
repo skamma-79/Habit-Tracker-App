@@ -2626,3 +2626,374 @@ html[data-theme="dark"] .overview-stats-grid .stat-card-content h2 {
     transition: none;
   }
 }
+
+
+
+/* =========================================================
+   Shared habit color identity
+   Every page receives its color from the same habit ID class.
+   ========================================================= */
+
+.habit-tone {
+  --tile-bg: #e5f1f8;
+  --tile-border: #d9eaf3;
+  --tile-accent: #6f9db8;
+  --tile-accent-soft: #c9eaf5;
+  --tracker-bg: var(--tile-bg);
+  --tracker-border: var(--tile-border);
+  --tracker-accent: var(--tile-accent);
+  --tracker-dot: var(--tile-accent);
+}
+
+.habit-tone-blue {
+  --tile-bg: #e3f2f8;
+  --tile-border: #d5eaf3;
+  --tile-accent: #69a5bf;
+  --tile-accent-soft: #c9eaf5;
+}
+
+.habit-tone-rose {
+  --tile-bg: #fbe9eb;
+  --tile-border: #f5dadd;
+  --tile-accent: #c97f90;
+  --tile-accent-soft: #f7d4dc;
+}
+
+.habit-tone-lavender {
+  --tile-bg: #f0e7fb;
+  --tile-border: #e7daf6;
+  --tile-accent: #9879c1;
+  --tile-accent-soft: #e4d4f6;
+}
+
+.habit-tone-mint {
+  --tile-bg: #e3f3e9;
+  --tile-border: #d4eadc;
+  --tile-accent: #72a889;
+  --tile-accent-soft: #c7e8d2;
+}
+
+/* Today and My Habits use the same surface and icon treatment. */
+.habit-row.habit-tone .habit-card {
+  border-color: var(--tile-border);
+  background: var(--tile-bg);
+}
+
+.habit-row.habit-tone .habit-icon {
+  background: var(--tile-accent-soft);
+}
+
+.habit-row.habit-tone .habit-info h3 {
+  color: #283047;
+}
+
+.habit-row.habit-tone .habit-info p,
+.habit-row.habit-tone .streak-info {
+  color: var(--tile-accent);
+}
+
+.habit-row.habit-tone .habit-actions button {
+  border-color: rgba(255, 255, 255, 0.92);
+  color: var(--tile-accent);
+}
+
+.today-habit-grid .habit-row.habit-tone .habit-card {
+  border-color: var(--tile-border);
+  background: var(--tile-bg);
+}
+
+.today-habit-grid .habit-row.habit-tone .habit-icon {
+  background:
+    radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.95), transparent 35%),
+    var(--tile-accent-soft);
+}
+
+.today-habit-grid .habit-row.habit-tone .habit-info p {
+  color: var(--tile-accent);
+}
+
+.today-habit-grid .habit-row.habit-tone .check-btn {
+  border-color: var(--tile-accent);
+}
+
+.today-habit-grid .habit-row.habit-tone .check-btn.completed {
+  border-color: var(--tile-accent);
+  background: var(--tile-accent);
+  color: #ffffff;
+}
+
+.today-habit-grid .habit-row.habit-tone .habit-actions button {
+  color: var(--tile-accent);
+}
+
+/* My Habits list cards inherit the exact same per-habit color. */
+.main-content .habit-row.habit-tone .habit-card {
+  border-color: var(--tile-border);
+  background: var(--tile-bg);
+}
+
+.main-content .habit-row.habit-tone .habit-icon {
+  background: var(--tile-accent-soft);
+}
+
+.main-content .habit-row.habit-tone .habit-actions button {
+  color: var(--tile-accent);
+}
+
+/* Statistics cards and their progress bars follow the habit color. */
+.main-content .stats-habit-card.habit-tone {
+  border: 1px solid var(--tile-border);
+  background: var(--tile-bg);
+  box-shadow: 0 10px 26px rgba(76, 85, 112, 0.06);
+}
+
+.main-content .stats-habit-card.habit-tone .stats-habit-heading strong {
+  color: #303448;
+}
+
+.main-content .stats-habit-card.habit-tone .stats-habit-heading > div > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--tile-accent-soft);
+}
+
+.main-content .stats-habit-card.habit-tone .stats-progress-track {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.main-content .stats-habit-card.habit-tone .stats-progress-fill {
+  border-radius: inherit;
+  background: var(--tile-accent);
+}
+
+.main-content .stats-habit-card.habit-tone .stats-streaks {
+  color: var(--tile-accent);
+}
+
+/* Habit details uses the same identity for the header and metrics. */
+.main-content .habit-details-page.habit-tone .habit-details-header {
+  border-color: var(--tile-border);
+  background: var(--tile-bg);
+}
+
+.main-content .habit-details-page.habit-tone .habit-details-icon {
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  background: var(--tile-accent-soft);
+}
+
+.main-content .habit-details-page.habit-tone .habit-detail-stat {
+  border-color: var(--tile-border);
+  background: color-mix(in srgb, var(--tile-bg) 68%, #ffffff);
+}
+
+.main-content .habit-details-page.habit-tone .habit-detail-stat svg {
+  color: var(--tile-accent);
+}
+
+.main-content .habit-details-page.habit-tone .habit-details-history {
+  border-color: var(--tile-border);
+}
+
+.main-content .habit-details-page.habit-tone .details-day-status.completed {
+  background: var(--tile-accent);
+  color: #ffffff;
+}
+
+/* Weekly history follows the same habit tone instead of row position. */
+.week-tracker-habit.habit-tone {
+  background: var(--tile-bg);
+  border-color: var(--tile-border);
+  --tracker-bg: var(--tile-bg);
+  --tracker-border: var(--tile-border);
+  --tracker-accent: var(--tile-accent);
+  --tracker-dot: var(--tile-accent);
+}
+
+.week-tracker-habit.habit-tone .week-tracker-emoji {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.week-tracker-habit.habit-tone .week-tracker-dot.is-completed {
+  background: var(--tile-accent);
+  border-color: var(--tile-accent);
+}
+
+/* Quote card is always a light surface and uses the app's pastel palette. */
+.main-content .quote-card {
+  border: 1px solid #e6ddf4;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 255, 255, 0.9), transparent 115px),
+    linear-gradient(135deg, #f3eaff 0%, #eeeaff 48%, #e4f4fc 100%);
+  color: #292442;
+  box-shadow: 0 14px 32px rgba(91, 77, 151, 0.09);
+}
+
+.main-content .quote-card > span {
+  color: #8b6cc8;
+  font-size: 25px;
+}
+
+.main-content .quote-card h3 {
+  color: #292442;
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1.55;
+}
+
+.main-content .quote-card p {
+  color: #6d6684;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.main-content .quote-card .skeleton-line {
+  background: linear-gradient(90deg, #e4dcf3 25%, #ffffff 50%, #e4dcf3 75%);
+  background-size: 200% 100%;
+}
+
+.main-content .quote-card.loading-skeleton-card {
+  border: 1px solid #e6ddf4;
+  background: linear-gradient(135deg, #f3eaff, #e4f4fc);
+}
+
+/* A single habit keeps its pastel identity in dark mode as well. */
+html[data-theme="dark"] .habit-tone-blue {
+  --tile-bg: #2b4355;
+  --tile-border: #3b596d;
+  --tile-accent: #9cc8dd;
+  --tile-accent-soft: #3b5b70;
+}
+
+html[data-theme="dark"] .habit-tone-rose {
+  --tile-bg: #503743;
+  --tile-border: #704d5a;
+  --tile-accent: #e0a6b3;
+  --tile-accent-soft: #6b4554;
+}
+
+html[data-theme="dark"] .habit-tone-lavender {
+  --tile-bg: #413653;
+  --tile-border: #58486e;
+  --tile-accent: #c8b5e1;
+  --tile-accent-soft: #5a486f;
+}
+
+html[data-theme="dark"] .habit-tone-mint {
+  --tile-bg: #304a3a;
+  --tile-border: #42664e;
+  --tile-accent: #afd6b7;
+  --tile-accent-soft: #42634d;
+}
+
+html[data-theme="dark"] .habit-row.habit-tone .habit-info h3,
+html[data-theme="dark"] .stats-habit-card.habit-tone .stats-habit-heading strong {
+  color: #f7f5ff;
+}
+
+html[data-theme="dark"] .habit-row.habit-tone .habit-info p,
+html[data-theme="dark"] .habit-row.habit-tone .streak-info {
+  color: var(--tile-accent);
+}
+
+html[data-theme="dark"] .habit-row.habit-tone .habit-actions button {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--tile-accent);
+}
+
+html[data-theme="dark"] .stats-habit-card.habit-tone .stats-progress-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .stats-habit-card.habit-tone .stats-streaks {
+  color: var(--tile-accent);
+}
+
+html[data-theme="dark"] .habit-details-page.habit-tone .habit-detail-stat {
+  border-color: var(--tile-border);
+  background: color-mix(in srgb, var(--tile-bg) 88%, #17162b);
+}
+
+html[data-theme="dark"] .week-tracker-habit.habit-tone .week-tracker-emoji {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Keep the quote card light as requested, including in dark mode. */
+html[data-theme="dark"] .main-content .quote-card {
+  border-color: #e6ddf4;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 255, 255, 0.9), transparent 115px),
+    linear-gradient(135deg, #f3eaff 0%, #eeeaff 48%, #e4f4fc 100%);
+  color: #292442;
+}
+
+html[data-theme="dark"] .main-content .quote-card h3 {
+  color: #292442;
+}
+
+html[data-theme="dark"] .main-content .quote-card p {
+  color: #6d6684;
+}
+
+
+/* Specific class rules intentionally override the older order-based Today styles. */
+.today-habit-grid .habit-row.habit-tone-blue {
+  --tile-bg: #e3f2f8;
+  --tile-border: #d5eaf3;
+  --tile-accent: #69a5bf;
+  --tile-accent-soft: #c9eaf5;
+}
+
+.today-habit-grid .habit-row.habit-tone-rose {
+  --tile-bg: #fbe9eb;
+  --tile-border: #f5dadd;
+  --tile-accent: #c97f90;
+  --tile-accent-soft: #f7d4dc;
+}
+
+.today-habit-grid .habit-row.habit-tone-lavender {
+  --tile-bg: #f0e7fb;
+  --tile-border: #e7daf6;
+  --tile-accent: #9879c1;
+  --tile-accent-soft: #e4d4f6;
+}
+
+.today-habit-grid .habit-row.habit-tone-mint {
+  --tile-bg: #e3f3e9;
+  --tile-border: #d4eadc;
+  --tile-accent: #72a889;
+  --tile-accent-soft: #c7e8d2;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-blue {
+  --tile-bg: #2b4355;
+  --tile-border: #3b596d;
+  --tile-accent: #9cc8dd;
+  --tile-accent-soft: #3b5b70;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-rose {
+  --tile-bg: #503743;
+  --tile-border: #704d5a;
+  --tile-accent: #e0a6b3;
+  --tile-accent-soft: #6b4554;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-lavender {
+  --tile-bg: #413653;
+  --tile-border: #58486e;
+  --tile-accent: #c8b5e1;
+  --tile-accent-soft: #5a486f;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-mint {
+  --tile-bg: #304a3a;
+  --tile-border: #42664e;
+  --tile-accent: #afd6b7;
+  --tile-accent-soft: #42634d;
+}
