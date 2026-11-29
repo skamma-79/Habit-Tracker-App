@@ -1,4 +1,5 @@
 import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
 import { Pencil, Archive, RotateCcw, Trash2 } from "lucide-react";
 
 import { HabitContext } from "../context/HabitContextValue";
@@ -38,12 +39,19 @@ function MyHabits() {
           <div className="habit-info">
             <span className="habit-icon">{habit.icon}</span>
             <div>
-              <h3>{habit.name}</h3>
+              <h3>
+                <Link className="habit-details-link" to={`/habits/${habit.id}`}>
+                  {habit.name}
+                </Link>
+              </h3>
               <p>
                 {habit.frequency}
                 {habit.frequency === "Specific Days" &&
                   ` • ${habit.selectedDays?.join(", ") || "No days selected"}`}
               </p>
+              <Link className="habit-view-link" to={`/habits/${habit.id}`}>
+                View details
+              </Link>
             </div>
           </div>
         </div>
