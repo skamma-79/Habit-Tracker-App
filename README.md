@@ -9,7 +9,8 @@ HabitFlow is a habit tracking application built with React. It helps users creat
 - Mark habits as completed.
 - Track current and best streaks.
 - View habit completion statistics for the last 7 and 30 days.
-- View a 7-day habit history.
+- View a 7-day history.
+- Open an individual habit details page using a dynamic route.
 - Daily motivational quote using DummyJSON API.
 - Fake login and protected routes.
 - Save habits and user information in LocalStorage.
@@ -29,16 +30,17 @@ HabitFlow is a habit tracking application built with React. It helps users creat
 - Lucide React
 - DummyJSON Quotes API
 
-## Application Pages
+## Application Pages and Routes
 
-| Page | Description |
-|---|---|
-| Login | User login using a name |
-| Today | Daily habits and progress |
-| My Habits | Manage active and archived habits |
-| Stats | Habit completion statistics |
-| Settings | Profile and appearance settings |
-| Not Found | Handles invalid routes |
+| Page | Route | Description |
+|---|---|---|
+| Login | `/login` | User login using a name |
+| Today | `/` | Daily habits and progress |
+| My Habits | `/habits` | Manage active and archived habits |
+| Habit Details | `/habits/:habitId` | View one habit's schedule, streaks and 7-day history |
+| Stats | `/stats` | Habit completion statistics |
+| Settings | `/settings` | Profile and appearance settings |
+| Not Found | `*` | Handles invalid routes |
 
 ## Component Architecture
 
@@ -49,26 +51,26 @@ App
 └── ProtectedRoute
     └── DashboardLayout
         ├── Sidebar
-        ├── Header
         └── Pages
             ├── Today
+            │   ├── Header
             │   ├── HabitCard
             │   ├── StatCard
             │   ├── ProgressBar
             │   ├── WeekGrid
-            │   └── QuoteCard
+            │   ├── QuoteCard
+            │   ├── LoadingSkeleton
+            │   ├── EmptyState
+            │   └── ConfirmModal
             ├── MyHabits
             │   ├── HabitForm
             │   ├── ConfirmModal
             │   └── EmptyState
+            ├── HabitDetails
+            │   └── EmptyState
             ├── Stats
-            │   ├── StatCard
-            │   └── ProgressBar
+            │   └── EmptyState
             └── Settings
-
-Other Reusable Components
-├── LoadingSkeleton
-└── NotFound
 ```
 
 ## State Management
