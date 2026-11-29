@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { getLocalDateKey } from "../utils/streakCalculator";
+import { getHabitColorClass } from "../utils/habitColor";
 
 const weekdayShortNames = {
   Monday: "Mon",
@@ -50,7 +51,7 @@ function WeekGrid({ habits = [] }) {
       ) : (
         <div className="week-tracker-list">
           {habits.map((habit) => (
-            <article className="week-tracker-habit" key={habit.id}>
+            <article className={`week-tracker-habit habit-tone ${getHabitColorClass(habit.id)}`} key={habit.id}>
               <div className="week-tracker-habit-heading">
                 <div className="week-tracker-habit-name">
                   <span className="week-tracker-emoji" aria-hidden="true">
