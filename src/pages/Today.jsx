@@ -1,7 +1,7 @@
 import { useContext, useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, Archive } from "lucide-react";
 
-import { HabitContext } from "../context/HabitContext";
+import { HabitContext } from "../context/HabitContextValue";
 import Header from "../components/Header";
 import StatCard from "../components/StatCard";
 import HabitCard from "../components/HabitCard";
@@ -155,6 +155,7 @@ function Today() {
 
       {showForm && (
         <HabitForm
+          key={editingHabit?.id ?? "new"}
           onSave={saveHabit}
           onClose={() => {
             setShowForm(false);
