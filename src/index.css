@@ -1786,3 +1786,41 @@ html[data-theme="dark"] .confirm-cancel-btn {
     background: rgba(39, 35, 67, 0.96);
   }
 }
+
+
+
+/* Branding refinements */
+.logo {
+  gap: 9px;
+}
+
+.logo::after {
+  display: none;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #8e62d9, #20b5e4);
+  color: #ffffff;
+  box-shadow: 0 7px 16px rgba(118, 80, 201, 0.2);
+}
+
+.logo > span:last-child {
+  display: inline-block;
+}
+
+.sidebar nav a span {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .sidebar nav a span {
+    display: block;
+    white-space: nowrap;
+  }
+}
