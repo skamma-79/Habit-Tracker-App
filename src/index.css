@@ -522,3 +522,69 @@ body {
   border-radius: 8px;
   cursor: pointer;
 }
+
+/* Light Theme */
+
+html[data-theme="light"] body {
+  background: #f5f6fa;
+  color: #202333;
+}
+
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .today-section {
+  background: #ffffff;
+}
+
+html[data-theme="light"] .stat-card,
+html[data-theme="light"] .habit-card,
+html[data-theme="light"] .week-card,
+html[data-theme="light"] .stats-habit-card,
+html[data-theme="light"] .logout-section {
+  background: #ffffff;
+  border-color: #e1e4ed;
+}
+
+html[data-theme="light"] .day-box,
+html[data-theme="light"] .progress-track {
+  background: #e8eaf2;
+}
+
+html[data-theme="light"] .habit-form,
+html[data-theme="light"] .login-form {
+  background: #ffffff;
+  color: #202333;
+}
+
+html[data-theme="light"] .habit-form input,
+html[data-theme="light"] .habit-form select,
+html[data-theme="light"] .login-form input,
+html[data-theme="light"] .settings-form input {
+  background: #f5f6fa;
+  color: #202333;
+  border-color: #d5d9e4;
+}
+
+html[data-theme="light"] .sidebar nav a {
+  color: #555b6e;
+}
+
+html[data-theme="light"] .sidebar nav a.active {
+  background: #eeeaff;
+  color: #6555d9;
+}
+
+html[data-theme="light"] .muted,
+html[data-theme="light"] .header p {
+  color: #6b7280;
+}
+
+html[data-theme="light"] .stats-period button {
+  background: #ffffff;
+  color: #202333;
+  border-color: #d5d9e4;
+}
+
+html[data-theme="light"] .quote-card {
+  background: linear-gradient(135deg, #392477, #201b3b);
+  color: #ffffff;
+}

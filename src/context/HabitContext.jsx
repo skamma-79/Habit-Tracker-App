@@ -12,6 +12,15 @@ export function HabitProvider({ children }) {
     return localStorage.getItem("habitflow-user") || "";
   });
 
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("habitflow-theme") || "dark";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("habitflow-theme", theme);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   useEffect(() => {
     localStorage.setItem("habitflow-user", user);
   }, [user]);
@@ -37,27 +46,27 @@ export function HabitProvider({ children }) {
   }
 
   function toggleHabit(id) {
-  const today = getLocalDateKey();
+    const today = getLocalDateKey();
 
-  setHabits(prev =>
-    prev.map(h => {
-      if (h.id !== id) return h;
+    setHabits(prev =>
+      prev.map(h => {
+        if (h.id !== id) return h;
 
-      const completionDates = h.completionDates || [];
-      const alreadyCompleted = completionDates.includes(today);
+        const completionDates = h.completionDates || [];
+        const alreadyCompleted = completionDates.includes(today);
 
-      const updatedDates = alreadyCompleted
-        ? completionDates.filter(date => date !== today)
-        : [...completionDates, today];
+        const updatedDates = alreadyCompleted
+          ? completionDates.filter(date => date !== today)
+          : [...completionDates, today];
 
-      return {
-        ...h,
-        completionDates: updatedDates,
-        completed: !alreadyCompleted,
-      };
-    })
-  );
-}
+        return {
+          ...h,
+          completionDates: updatedDates,
+          completed: !alreadyCompleted,
+        };
+      })
+    );
+  }
 
   function saveHabit(habit) {
     const exists = habits.some(h => h.id === habit.id);
@@ -80,6 +89,8 @@ export function HabitProvider({ children }) {
         toggleHabit,
         saveHabit,
         user,
+        theme,
+        setTheme,
         setUser,
       }}
     >
