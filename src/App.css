@@ -893,3 +893,283 @@ html[data-theme="dark"] .completion-celebration {
   background: linear-gradient(120deg, #24453d, #233f53);
   color: #b7f3d5;
 }
+
+
+
+/* =========================================================
+   7-Day Habit History — pastel weekly tracker cards
+   CSS-only refresh; WeekGrid markup and tracking logic unchanged.
+   ========================================================= */
+
+.week-card {
+  padding: 22px;
+  border: 1px solid #e8e8f0;
+  border-radius: 24px;
+  background: #fbfbfd;
+  box-shadow: 0 10px 28px rgba(74, 85, 112, 0.06);
+}
+
+.week-card .section-heading {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.week-card .section-heading h3 {
+  color: #242638;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+}
+
+.week-card .section-heading span {
+  color: #7b8192;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.week-card .week-history {
+  display: grid;
+  gap: 11px;
+}
+
+.week-card .week-history-habit {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 12px 11px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: #e8f2f8;
+}
+
+.week-card .week-history-habit:nth-child(1) {
+  border-color: #dbeaf3;
+  background: #e7f1f7;
+  --history-accent: #729bb7;
+  --history-accent-strong: #5d8daf;
+}
+
+.week-card .week-history-habit:nth-child(2) {
+  border-color: #d8eeeb;
+  background: #e1f2ef;
+  --history-accent: #68aaa4;
+  --history-accent-strong: #559c95;
+}
+
+.week-card .week-history-habit:nth-child(3) {
+  border-color: #dceee2;
+  background: #e5f2e9;
+  --history-accent: #78ad91;
+  --history-accent-strong: #609c7d;
+}
+
+.week-card .week-history-habit:nth-child(4) {
+  border-color: #e7e0f2;
+  background: #eeeaf5;
+  --history-accent: #9785b4;
+  --history-accent-strong: #806ba5;
+}
+
+.week-card .week-history-habit:nth-child(5) {
+  border-color: #f2e3e9;
+  background: #f7edf1;
+  --history-accent: #c28da3;
+  --history-accent-strong: #ad728d;
+}
+
+.week-card .week-history-habit:nth-child(n + 6) {
+  border-color: #e5e9f2;
+  background: #eef0f7;
+  --history-accent: #8d94b2;
+  --history-accent-strong: #737c9f;
+}
+
+.week-card .week-history-title {
+  min-width: 0;
+  gap: 8px;
+}
+
+.week-card .week-history-title span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+}
+
+.week-card .week-history-title strong {
+  overflow: hidden;
+  color: #303448;
+  font-size: 12px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.week-card .week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.week-card .day-box {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 2px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.32);
+  color: #747b8d;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.week-card .day-done,
+.week-card .day-missed,
+.week-card .day-not-scheduled {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  margin: 0;
+  border-radius: 50%;
+}
+
+.week-card .day-done {
+  border: 1px solid var(--history-accent, #729bb7);
+  background: var(--history-accent, #729bb7);
+  color: #ffffff;
+}
+
+.week-card .day-missed {
+  border: 1px solid rgba(130, 139, 158, 0.18);
+  background: rgba(255, 255, 255, 0.74);
+  color: #aeb5c2;
+}
+
+.week-card .day-not-scheduled {
+  border: 1px solid rgba(130, 139, 158, 0.12);
+  background: rgba(255, 255, 255, 0.28);
+  color: #b7bdc9;
+}
+
+.week-card .muted {
+  color: #82889a;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .week-card {
+    padding: 16px 12px;
+    border-radius: 21px;
+  }
+
+  .week-card .section-heading h3 {
+    font-size: 15px;
+  }
+
+  .week-card .week-history {
+    gap: 9px;
+  }
+
+  .week-card .week-history-habit {
+    gap: 8px;
+    padding: 10px 8px 9px;
+    border-radius: 14px;
+  }
+
+  .week-card .week-grid {
+    gap: 3px;
+  }
+
+  .week-card .day-box {
+    gap: 5px;
+    padding: 5px 1px 4px;
+    font-size: 8px;
+  }
+
+  .week-card .day-done,
+  .week-card .day-missed,
+  .week-card .day-not-scheduled {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+html[data-theme="dark"] .week-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #282440;
+}
+
+html[data-theme="dark"] .week-card .section-heading h3 {
+  color: #f5f2ff;
+}
+
+html[data-theme="dark"] .week-card .section-heading span,
+html[data-theme="dark"] .week-card .muted {
+  color: #bbb7d1;
+}
+
+html[data-theme="dark"] .week-card .week-history-habit:nth-child(1) {
+  border-color: #38536a;
+  background: #2d4356;
+  --history-accent: #719fbd;
+}
+
+html[data-theme="dark"] .week-card .week-history-habit:nth-child(2) {
+  border-color: #355d59;
+  background: #2d4947;
+  --history-accent: #70b5ad;
+}
+
+html[data-theme="dark"] .week-card .week-history-habit:nth-child(3) {
+  border-color: #3b5b49;
+  background: #304a3b;
+  --history-accent: #80b596;
+}
+
+html[data-theme="dark"] .week-card .week-history-habit:nth-child(4) {
+  border-color: #514466;
+  background: #3b3350;
+  --history-accent: #a392c0;
+}
+
+html[data-theme="dark"] .week-card .week-history-habit:nth-child(5) {
+  border-color: #634657;
+  background: #473542;
+  --history-accent: #c48fa6;
+}
+
+html[data-theme="dark"] .week-card .week-history-habit:nth-child(n + 6) {
+  border-color: #43465e;
+  background: #353750;
+  --history-accent: #999fc1;
+}
+
+html[data-theme="dark"] .week-card .week-history-title strong {
+  color: #f3f0ff;
+}
+
+html[data-theme="dark"] .week-card .day-box {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c8c5dc;
+}
+
+html[data-theme="dark"] .week-card .day-missed {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
+  color: #c1bdd2;
+}
+
+html[data-theme="dark"] .week-card .day-not-scheduled {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.035);
+  color: #8f8ca8;
+}
