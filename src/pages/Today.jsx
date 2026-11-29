@@ -1,5 +1,5 @@
 import { useContext, useState, useEffect } from "react";
-import { Plus, Pencil, Trash2, Archive, CalendarDays, CheckCircle2, ChartNoAxesColumn, Sprout, Sparkles } from "lucide-react";
+import { Plus, Pencil, Trash2, Archive, CalendarDays, CheckCircle2, ChartNoAxesColumn } from "lucide-react";
 
 import { HabitContext } from "../context/HabitContextValue";
 import Header from "../components/Header";
@@ -85,26 +85,13 @@ function Today() {
       <section className="today-overview-stack" aria-label="Today's dashboard overview">
         <Header />
 
-        <section className="overview-banner" aria-labelledby="overview-title">
-          <div className="overview-banner-copy">
-            <span className="overview-eyebrow">
-              <Sparkles size={14} aria-hidden="true" />
-              YOUR DAILY PROGRESS
-            </span>
+        <section className="overview-summary-heading" aria-labelledby="overview-title">
+          <div>
+            <span className="overview-summary-eyebrow">YOUR DAILY PROGRESS</span>
             <h1 id="overview-title">Today's Overview</h1>
-            <p>Small steps create big changes. Keep going!</p>
+            <p>Every small win moves you forward.</p>
           </div>
-
-          <div className="overview-art" aria-hidden="true">
-            <span className="overview-art-orbit" />
-            <span className="overview-art-leaf overview-art-leaf-one" />
-            <span className="overview-art-leaf overview-art-leaf-two" />
-            <div className="overview-art-icon">
-              <Sprout size={38} strokeWidth={1.8} />
-            </div>
-            <span className="overview-art-spark overview-art-spark-one">✦</span>
-            <span className="overview-art-spark overview-art-spark-two">✧</span>
-          </div>
+          <span className="overview-summary-mark" aria-hidden="true">✦</span>
         </section>
 
         <div className="stats-grid overview-stats-grid" aria-label="Today's habit summary">
