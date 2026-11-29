@@ -265,3 +265,76 @@ html[data-theme="light"] .completion-celebration {
     animation: none;
   }
 }
+
+
+/* Seven-day habit history */
+.week-history {
+  display: grid;
+  gap: 18px;
+}
+
+.week-history-habit {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #292e3b;
+}
+
+.week-history-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.week-history-title span {
+  font-size: 20px;
+}
+
+.week-history-title strong {
+  overflow-wrap: anywhere;
+}
+
+.day-missed,
+.day-not-scheduled {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 12px auto 0;
+  border-radius: 50%;
+}
+
+.day-missed {
+  color: #ff8a98;
+  background: #48232c;
+}
+
+.day-not-scheduled {
+  color: #a5a8b5;
+  background: #303443;
+}
+
+html[data-theme="light"] .week-history-habit {
+  border-color: #e1e4ed;
+}
+
+html[data-theme="light"] .day-missed {
+  color: #a82f43;
+  background: #fde9ec;
+}
+
+html[data-theme="light"] .day-not-scheduled {
+  color: #687083;
+  background: #e8eaf2;
+}
+
+@media (max-width: 520px) {
+  .week-grid {
+    gap: 4px;
+  }
+
+  .day-box {
+    padding: 9px 2px;
+    font-size: 10px;
+  }
+}
