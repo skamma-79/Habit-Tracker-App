@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { HabitContext } from "../context/HabitContextValue";
 import EmptyState from "../components/EmptyState";
 import { calculateStreaks, getLocalDateKey } from "../utils/streakCalculator";
+import { getHabitColorClass } from "../utils/habitColor";
 
 function Stats() {
   const { habits } = useContext(HabitContext);
@@ -62,7 +63,7 @@ function Stats() {
             const stats = getHabitStats(habit);
 
             return (
-              <div className="stats-habit-card" key={habit.id}>
+              <div className={`stats-habit-card habit-tone ${getHabitColorClass(habit.id)}`} key={habit.id}>
                 <div className="stats-habit-heading">
                   <div>
                     <span>{habit.icon}</span>
