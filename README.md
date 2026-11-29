@@ -1,16 +1,118 @@
-# React + Vite
+# HabitFlow — Track Your Habits, Build Your Future
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+HabitFlow is a habit tracking application built with React. It helps users create daily habits, track their progress, maintain streaks, and build consistent routines.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add, edit, delete and archive habits.
+- Set daily or specific weekday schedules.
+- Mark habits as completed.
+- Track current and best streaks.
+- View habit completion statistics for the last 7 and 30 days.
+- View a 7-day habit history.
+- Daily motivational quote using DummyJSON API.
+- Fake login and protected routes.
+- Save habits and user information in LocalStorage.
+- Dark mode support.
+- Responsive UI for desktop and mobile.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- Vite
+- React Router DOM
+- Context API
+- React Hooks
+- CSS
+- LocalStorage
+- Lucide React
+- DummyJSON Quotes API
 
-## Expanding the ESLint configuration
+## Application Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Page | Description |
+|---|---|
+| Login | User login using a name |
+| Today | Daily habits and progress |
+| My Habits | Manage active and archived habits |
+| Stats | Habit completion statistics |
+| Settings | Profile and appearance settings |
+| Not Found | Handles invalid routes |
+
+## Component Architecture
+
+```text
+App
+├── HabitProvider
+├── Login
+└── ProtectedRoute
+    └── DashboardLayout
+        ├── Sidebar
+        ├── Header
+        └── Pages
+            ├── Today
+            │   ├── HabitCard
+            │   ├── StatCard
+            │   ├── ProgressBar
+            │   ├── WeekGrid
+            │   └── QuoteCard
+            ├── MyHabits
+            │   ├── HabitForm
+            │   ├── ConfirmModal
+            │   └── EmptyState
+            ├── Stats
+            │   ├── StatCard
+            │   └── ProgressBar
+            └── Settings
+
+Other Reusable Components
+├── LoadingSkeleton
+└── NotFound
+```
+
+## State Management
+
+- Context API manages global habit and user state.
+- useState manages local component state.
+- Custom hook manages habit data.
+- LocalStorage persists habits, user information and theme.
+- useEffect handles persistence and API operations.
+
+## API Integration
+
+Daily motivational quotes are fetched from:
+
+https://dummyjson.com/quotes/random
+
+The application handles loading and error states while fetching quotes.
+
+## Screenshots
+
+### Today Dashboard
+
+![Today Dashboard](screenshots/today.png)
+
+### My Habits
+
+![My Habits](screenshots/my-habits.png)
+
+### Stats
+
+![Stats](screenshots/stats.png)
+
+### Settings
+
+![Settings](screenshots/settings.png)
+
+## Live Demo
+
+Add your Vercel deployment URL here.
+
+## GitHub Repository
+
+https://github.com/skamma-79/Habit-Tracker-App
+
+## Author
+
+Sandeep
