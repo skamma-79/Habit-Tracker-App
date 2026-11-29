@@ -1055,16 +1055,7 @@ select:focus-visible {
   box-shadow: 0 16px 32px rgba(107, 72, 184, 0.2);
 }
 
-.quote-card::after {
-  content: "✦";
-  position: absolute;
-  top: 8px;
-  right: 18px;
-  color: rgba(255, 255, 255, 0.15);
-  font-size: 94px;
-  line-height: 1;
-  pointer-events: none;
-}
+
 
 .quote-card span {
   position: relative;
