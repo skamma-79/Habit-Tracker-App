@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { Sparkles } from "lucide-react";
 import { HabitContext } from "../context/HabitContextValue";
 
 function Header() {
@@ -7,13 +8,23 @@ function Header() {
   const initial = firstName.charAt(0).toUpperCase();
 
   return (
-    <header className="header">
-      <div>
-        <h2>Hi, {firstName} 👋</h2>
+    <header className="header dashboard-greeting">
+      <div className="dashboard-greeting-copy">
+        <span className="dashboard-greeting-kicker">
+          <Sparkles size={14} aria-hidden="true" />
+          YOUR DAILY CHECK-IN
+        </span>
+        <h2>
+          Hi, {firstName} <span aria-hidden="true">👋</span>
+        </h2>
         <p>Let's make today a little better, one habit at a time.</p>
       </div>
-      <div className="avatar" aria-label={firstName}>
-        {initial}
+
+      <div className="dashboard-greeting-side">
+        <span className="dashboard-greeting-note">A fresh start, every day</span>
+        <div className="avatar" aria-label={firstName}>
+          {initial}
+        </div>
       </div>
     </header>
   );
