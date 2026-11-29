@@ -5,6 +5,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 import Today from "./pages/Today";
 import MyHabits from "./pages/MyHabits";
+import HabitDetails from "./pages/HabitDetails";
 import Stats from "./pages/Stats";
 import Settings from "./pages/Settings";
 import Login from "./pages/Login";
@@ -20,6 +21,7 @@ function App() {
           <Route element={<DashboardLayout />}>
             <Route path="/" element={<Today />} />
             <Route path="/habits" element={<MyHabits />} />
+            <Route path="/habits/:habitId" element={<HabitDetails />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/settings" element={<Settings />} />
           </Route>
