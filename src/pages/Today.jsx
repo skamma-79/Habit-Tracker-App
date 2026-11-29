@@ -50,13 +50,23 @@ function Today() {
   }, []);
 
   const today = getLocalDateKey();
+  const todayWeekday = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+  });
+
   const activeHabits = habits.filter((habit) => !habit.archived);
-  const completed = activeHabits.filter((habit) =>
+  const todayHabits = activeHabits.filter(
+    (habit) =>
+      habit.frequency === "Daily" ||
+      habit.selectedDays?.includes(todayWeekday)
+  );
+
+  const completed = todayHabits.filter((habit) =>
     (habit.completionDates || []).includes(today)
   ).length;
 
-  const progress = activeHabits.length
-    ? Math.round((completed / activeHabits.length) * 100)
+  const progress = todayHabits.length
+    ? Math.round((completed / todayHabits.length) * 100)
     : 0;
 
   function openEdit(habit) {
@@ -77,12 +87,12 @@ function Today() {
       <p className="muted">Small steps create big changes.</p>
 
       <div className="stats-grid">
-        <StatCard title="Total Habits" value={activeHabits.length} subtitle="Your daily goals" />
+        <StatCard title="Today's Habits" value={todayHabits.length} subtitle="Scheduled for today" />
         <StatCard title="Completed" value={completed} subtitle="Keep going!" />
         <StatCard title="Progress" value={`${progress}%`} subtitle="Today's progress" />
       </div>
 
-      {activeHabits.length > 0 && completed === activeHabits.length && (
+      {todayHabits.length > 0 && completed === todayHabits.length && (
         <div className="completion-celebration" role="status">
           🎉 Amazing work! You completed all your habits for today. Keep the momentum going!
         </div>
@@ -104,21 +114,20 @@ function Today() {
 
         <ProgressBar progress={progress} />
 
-        {activeHabits.length === 0 ? (
+        {todayHabits.length === 0 ? (
           <EmptyState
-            title="No habits for today"
-            message="Start small. Add your first habit and build a routine that works for you."
-            actionLabel="Add your first habit"
+            title="No habits scheduled for today"
+            message="You can add a daily habit or choose specific weekdays in your habit schedule."
+            actionLabel="Add a habit"
             onAction={() => {
               setEditingHabit(null);
               setShowForm(true);
             }}
           />
         ) : (
-          activeHabits.map((habit) => (
+          todayHabits.map((habit) => (
             <div className="habit-row" key={habit.id}>
               <HabitCard habit={habit} onToggle={toggleHabit} />
-
               <div className="habit-actions">
                 <button onClick={() => openEdit(habit)} title="Edit" aria-label={`Edit ${habit.name}`}>
                   <Pencil size={17} />
