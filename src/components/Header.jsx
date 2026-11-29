@@ -21,7 +21,7 @@ const menuLinks = [
 function Header() {
   const { user } = useContext(HabitContext);
   const [menuOpen, setMenuOpen] = useState(false);
-  const firstName = user?.trim().split(/\\s+/)[0] || "there";
+  const firstName = user?.trim().split(/\s+/)[0] || "there";
   const initial = firstName.charAt(0).toUpperCase();
 
   return (
