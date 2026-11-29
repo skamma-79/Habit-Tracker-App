@@ -92,6 +92,16 @@ body {
   border: 1px solid #292e3b;
 }
 
+.streak-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: #f59e0b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .stat-card p,
 .stat-card span,
 .habit-info p {

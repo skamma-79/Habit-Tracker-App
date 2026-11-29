@@ -1,6 +1,7 @@
 
 import { createContext, useState, useEffect } from "react";
 import useHabits from "../hooks/useHabits";
+import { getLocalDateKey } from "../utils/streakCalculator";
 
 export const HabitContext = createContext();
 
@@ -36,12 +37,27 @@ export function HabitProvider({ children }) {
   }
 
   function toggleHabit(id) {
-    setHabits(prev =>
-      prev.map(h =>
-        h.id === id ? { ...h, completed: !h.completed } : h
-      )
-    );
-  }
+  const today = getLocalDateKey();
+
+  setHabits(prev =>
+    prev.map(h => {
+      if (h.id !== id) return h;
+
+      const completionDates = h.completionDates || [];
+      const alreadyCompleted = completionDates.includes(today);
+
+      const updatedDates = alreadyCompleted
+        ? completionDates.filter(date => date !== today)
+        : [...completionDates, today];
+
+      return {
+        ...h,
+        completionDates: updatedDates,
+        completed: !alreadyCompleted,
+      };
+    })
+  );
+}
 
   function saveHabit(habit) {
     const exists = habits.some(h => h.id === habit.id);

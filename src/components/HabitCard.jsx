@@ -1,7 +1,18 @@
 
-import { Check } from "lucide-react";
+import { Check, Flame } from "lucide-react";
+import {
+  calculateStreaks,
+  getLocalDateKey,
+} from "../utils/streakCalculator";
 
 function HabitCard({ habit, onToggle }) {
+  const completionDates = habit.completionDates || [];
+  const today = getLocalDateKey();
+
+  const isCompleted = completionDates.includes(today);
+
+  const { currentStreak } = calculateStreaks(completionDates);
+
   return (
     <div className="habit-card">
       <div className="habit-info">
@@ -10,16 +21,23 @@ function HabitCard({ habit, onToggle }) {
         <div>
           <h3>{habit.name}</h3>
           <p>{habit.frequency}</p>
+
+          <div className="streak-info">
+            <Flame size={14} />
+            <span>{currentStreak} day streak</span>
+          </div>
         </div>
       </div>
 
       <button
         type="button"
-        className={`check-btn ${habit.completed ? "completed" : ""}`}
+        className={`check-btn ${isCompleted ? "completed" : ""}`}
         onClick={() => onToggle(habit.id)}
-        aria-label={`Mark ${habit.name} as ${habit.completed ? "incomplete" : "complete"}`}
+        aria-label={`Mark ${habit.name} as ${
+          isCompleted ? "incomplete" : "complete"
+        }`}
       >
-        {habit.completed && <Check size={18} />}
+        {isCompleted && <Check size={18} />}
       </button>
     </div>
   );
