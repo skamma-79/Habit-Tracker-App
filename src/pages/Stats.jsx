@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { HabitContext } from "../context/HabitContext";
+import { HabitContext } from "../context/HabitContextValue";
 import EmptyState from "../components/EmptyState";
 import { calculateStreaks, getLocalDateKey } from "../utils/streakCalculator";
 
