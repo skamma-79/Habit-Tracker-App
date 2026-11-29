@@ -363,3 +363,94 @@ body {
   color: #b6bac9;
   margin-top: 8px;
 }
+
+
+.weekday-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.weekday-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b6bac9;
+}
+
+.weekday-option input {
+  width: auto;
+  accent-color: #8b7cff;
+}
+
+
+.stats-period {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.stats-period button {
+  padding: 10px 16px;
+  background: #242838;
+  color: white;
+  border: 1px solid #383e50;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.stats-period button.selected {
+  background: #7564ed;
+}
+
+.stats-habits {
+  display: grid;
+  gap: 18px;
+}
+
+.stats-habit-card {
+  background: #191d28;
+  border: 1px solid #292e3b;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.stats-habit-heading,
+.stats-streaks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats-habit-heading span {
+  margin-right: 10px;
+  font-size: 22px;
+}
+
+.stats-progress-track {
+  height: 9px;
+  background: #303443;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 18px 0 10px;
+}
+
+.stats-progress-fill {
+  height: 100%;
+  background: #8b7cff;
+  border-radius: 20px;
+}
+
+.stats-streaks {
+  margin-top: 18px;
+  color: #f5b942;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.stats-empty {
+  margin-top: 25px;
+  color: #9296a5;
+}
