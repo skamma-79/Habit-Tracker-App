@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 const weekdays = [
@@ -8,19 +8,12 @@ const weekdays = [
 ];
 
 function HabitForm({ onSave, onClose, editingHabit }) {
-  const [name, setName] = useState("");
-  const [icon, setIcon] = useState("🎯");
-  const [frequency, setFrequency] = useState("Daily");
-  const [selectedDays, setSelectedDays] = useState([]);
-
-  useEffect(() => {
-    if (editingHabit) {
-      setName(editingHabit.name || "");
-      setIcon(editingHabit.icon || "🎯");
-      setFrequency(editingHabit.frequency || "Daily");
-      setSelectedDays(editingHabit.selectedDays || []);
-    }
-  }, [editingHabit]);
+  const [name, setName] = useState(editingHabit?.name ?? "");
+  const [icon, setIcon] = useState(editingHabit?.icon ?? "🎯");
+  const [frequency, setFrequency] = useState(editingHabit?.frequency ?? "Daily");
+  const [selectedDays, setSelectedDays] = useState(
+    editingHabit?.selectedDays ?? []
+  );
 
   function toggleDay(day) {
     setSelectedDays((prev) =>

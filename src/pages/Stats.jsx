@@ -1,6 +1,6 @@
-
 import { useContext, useState } from "react";
-import { HabitContext } from "../context/HabitContext";
+import { HabitContext } from "../context/HabitContextValue";
+import EmptyState from "../components/EmptyState";
 import { calculateStreaks, getLocalDateKey } from "../utils/streakCalculator";
 
 function Stats() {
@@ -10,46 +10,29 @@ function Stats() {
   function getHabitStats(habit) {
     const today = new Date();
     const completionDates = habit.completionDates || [];
-
     let scheduledDays = 0;
     let completedDays = 0;
 
     for (let i = 0; i < period; i++) {
       const date = new Date(today);
       date.setDate(today.getDate() - i);
-
       const dateKey = getLocalDateKey(date);
-      const weekday = date.toLocaleDateString("en-US", {
-        weekday: "long",
-      });
-
+      const weekday = date.toLocaleDateString("en-US", { weekday: "long" });
       const isScheduled =
-        habit.frequency === "Daily" ||
-        habit.selectedDays?.includes(weekday);
+        habit.frequency === "Daily" || habit.selectedDays?.includes(weekday);
 
       if (isScheduled) {
         scheduledDays++;
-
-        if (completionDates.includes(dateKey)) {
-          completedDays++;
-        }
+        if (completionDates.includes(dateKey)) completedDays++;
       }
     }
 
     const percentage = scheduledDays
       ? Math.round((completedDays / scheduledDays) * 100)
       : 0;
+    const { currentStreak, bestStreak } = calculateStreaks(completionDates);
 
-    const { currentStreak, bestStreak } =
-      calculateStreaks(completionDates);
-
-    return {
-      percentage,
-      completedDays,
-      scheduledDays,
-      currentStreak,
-      bestStreak,
-    };
+    return { percentage, completedDays, scheduledDays, currentStreak, bestStreak };
   }
 
   const activeHabits = habits.filter((habit) => !habit.archived);
@@ -60,23 +43,19 @@ function Stats() {
       <p className="muted">Track your consistency and progress.</p>
 
       <div className="stats-period">
-        <button
-          className={period === 7 ? "selected" : ""}
-          onClick={() => setPeriod(7)}
-        >
+        <button className={period === 7 ? "selected" : ""} onClick={() => setPeriod(7)}>
           Last 7 Days
         </button>
-
-        <button
-          className={period === 30 ? "selected" : ""}
-          onClick={() => setPeriod(30)}
-        >
+        <button className={period === 30 ? "selected" : ""} onClick={() => setPeriod(30)}>
           Last 30 Days
         </button>
       </div>
 
       {activeHabits.length === 0 ? (
-        <p className="stats-empty">No habits available yet.</p>
+        <EmptyState
+          title="No statistics yet"
+          message="Create a habit and start checking it off. Your progress will appear here."
+        />
       ) : (
         <div className="stats-habits">
           {activeHabits.map((habit) => {
@@ -89,7 +68,6 @@ function Stats() {
                     <span>{habit.icon}</span>
                     <strong>{habit.name}</strong>
                   </div>
-
                   <strong>{stats.percentage}%</strong>
                 </div>
 

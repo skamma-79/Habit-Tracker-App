@@ -1,9 +1,9 @@
 
-import { createContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { HabitContext } from "./HabitContextValue";
 import useHabits from "../hooks/useHabits";
 import { getLocalDateKey } from "../utils/streakCalculator";
 
-export const HabitContext = createContext();
 
 export function HabitProvider({ children }) {
   const [habits, setHabits] = useHabits();

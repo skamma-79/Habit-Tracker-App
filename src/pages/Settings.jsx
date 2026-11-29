@@ -1,10 +1,11 @@
+
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { HabitContext } from "../context/HabitContext";
+import { HabitContext } from "../context/HabitContextValue";
 
 function Settings() {
-  const { user, setUser, theme, setTheme } = useContext(HabitContext);
-      const [name, setName] = useState(user);
+    const { user, setUser, theme, setTheme } = useContext(HabitContext);
+    const [name, setName] = useState(user);
     const navigate = useNavigate();
 
     function handleSave(e) {
@@ -22,9 +23,11 @@ function Settings() {
     }
 
     return (
-        <section>
-            <h1>Settings</h1>
-            <p className="muted">Manage your profile and account.</p>
+        <section className="settings-page">
+            <div className="settings-header">
+                <h1>Settings</h1>
+                <p className="muted">Manage your profile and account.</p>
+            </div>
 
             <div className="theme-section">
                 <h2>Appearance</h2>

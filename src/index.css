@@ -588,3 +588,47 @@ html[data-theme="light"] .quote-card {
   background: linear-gradient(135deg, #392477, #201b3b);
   color: #ffffff;
 }
+
+
+/* Settings Page */
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.settings-header h1 {
+  margin: 0 0 8px;
+}
+
+.settings-header p {
+  margin: 0;
+}
+
+.theme-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.theme-section h2 {
+  margin: 0;
+}
+
+.theme-section p {
+  margin: 0;
+}
+
+.theme-section .save-btn {
+  margin-top: 2px;
+}
+
+.settings-form {
+  margin-top: 0;
+}
+
+.logout-section {
+  margin-top: 0;
+}

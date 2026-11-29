@@ -1,7 +1,7 @@
 
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { HabitContext } from "../context/HabitContext";
+import { HabitContext } from "../context/HabitContextValue";
 
 function Login() {
   const [name, setName] = useState("");
