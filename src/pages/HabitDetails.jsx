@@ -5,6 +5,7 @@ import { ArrowLeft, Check, X, Minus, Flame, Trophy } from "lucide-react";
 import { HabitContext } from "../context/HabitContextValue";
 import EmptyState from "../components/EmptyState";
 import { calculateStreaks, getLocalDateKey } from "../utils/streakCalculator";
+import { getHabitColorClass } from "../utils/habitColor";
 
 function HabitDetails() {
   const { habitId } = useParams();
@@ -56,7 +57,7 @@ function HabitDetails() {
     : 0;
 
   return (
-    <section className="habit-details-page">
+    <section className={`habit-details-page habit-tone ${getHabitColorClass(habit.id)}`}>
       <Link className="details-back-link" to="/habits">
         <ArrowLeft size={17} /> Back to My Habits
       </Link>
