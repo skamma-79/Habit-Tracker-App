@@ -3594,3 +3594,102 @@ html[data-theme="dark"] .overview-summary-mark {
   background: #393154;
   color: #d0baf0;
 }
+
+
+
+/* Final quote-card palette override.
+   Strong, scoped selectors override the older dark .quote-card rules
+   from index.css, including the html[data-theme="light"] selector. */
+
+.main-content .right-widgets .quote-card {
+  display: flex;
+  min-width: 0;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  padding: 27px 26px;
+  overflow: hidden;
+  border: 1px solid #e3d9f3;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(255, 255, 255, 0.96), transparent 130px),
+    linear-gradient(135deg, #f7f0ff 0%, #f0edff 52%, #e8f6fc 100%);
+  color: #282440;
+  box-shadow: 0 14px 32px rgba(91, 77, 151, 0.08);
+}
+
+.main-content .right-widgets .quote-card > span {
+  display: inline-flex;
+  align-items: center;
+  color: #9273c6;
+  font-size: 31px;
+  line-height: 1;
+}
+
+.main-content .right-widgets .quote-card h3 {
+  margin: 0;
+  color: #282440;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 850;
+  line-height: 1.55;
+  letter-spacing: -0.2px;
+}
+
+.main-content .right-widgets .quote-card p {
+  margin: 0;
+  color: #77708f;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.main-content .right-widgets .quote-card.loading-skeleton-card {
+  justify-content: flex-start;
+  gap: 15px;
+  border-color: #e3d9f3;
+  background: linear-gradient(135deg, #f7f0ff 0%, #f0edff 52%, #e8f6fc 100%);
+}
+
+.main-content .right-widgets .quote-card .skeleton-line {
+  background: linear-gradient(90deg, #e6def3 25%, #ffffff 50%, #e6def3 75%);
+  background-size: 200% 100%;
+}
+
+@media (max-width: 680px) {
+  .main-content .right-widgets .quote-card {
+    min-height: 180px;
+    padding: 22px 20px;
+    border-radius: 22px;
+    gap: 11px;
+  }
+
+  .main-content .right-widgets .quote-card h3 {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .main-content .right-widgets .quote-card p {
+    font-size: 12px;
+  }
+}
+
+/* Keep the quote section light in both theme preferences. */
+html[data-theme="dark"] .main-content .right-widgets .quote-card,
+html[data-theme="light"] .main-content .right-widgets .quote-card {
+  border-color: #e3d9f3;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(255, 255, 255, 0.96), transparent 130px),
+    linear-gradient(135deg, #f7f0ff 0%, #f0edff 52%, #e8f6fc 100%);
+  color: #282440;
+}
+
+html[data-theme="dark"] .main-content .right-widgets .quote-card h3,
+html[data-theme="light"] .main-content .right-widgets .quote-card h3 {
+  color: #282440;
+}
+
+html[data-theme="dark"] .main-content .right-widgets .quote-card p,
+html[data-theme="light"] .main-content .right-widgets .quote-card p {
+  color: #77708f;
+}
