@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { Pencil, Archive, RotateCcw, Trash2 } from "lucide-react";
 
-import { HabitContext } from "../context/HabitContext";
+import { HabitContext } from "../context/HabitContextValue";
 import HabitForm from "../components/HabitForm";
 import ConfirmModal from "../components/ConfirmModal";
 import EmptyState from "../components/EmptyState";
@@ -126,6 +126,7 @@ function MyHabits() {
 
       {showForm && (
         <HabitForm
+          key={editingHabit?.id ?? "new"}
           onSave={saveHabit}
           editingHabit={editingHabit}
           onClose={() => {
