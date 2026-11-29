@@ -1604,3 +1604,369 @@ html[data-theme="dark"] .today-habit-grid .check-btn.completed {
     color: #ffffff;
   }
 }
+
+
+
+/* =========================================================
+   Weekly habit tracker — reference-matched compact design
+   ========================================================= */
+
+.week-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  padding: 22px 20px 20px;
+  overflow: hidden;
+  border: 1px solid #ececf1;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 12px 34px rgba(51, 57, 83, 0.07);
+}
+
+.week-tracker-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 0 22px;
+  text-align: center;
+}
+
+.week-tracker-heading h3 {
+  margin: 0;
+  color: #202337;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -0.85px;
+  line-height: 1.15;
+}
+
+.week-tracker-heading p {
+  margin: 0;
+  color: #73788a;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.week-tracker-period {
+  display: none;
+}
+
+.week-tracker-list {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.week-tracker-habit {
+  --tracker-bg: #e5f1f8;
+  --tracker-border: #dcebf4;
+  --tracker-accent: #78a9c1;
+  --tracker-dot: #85b4c9;
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  padding: 11px 12px 10px;
+  border: 1px solid var(--tracker-border);
+  border-radius: 15px;
+  background: var(--tracker-bg);
+}
+
+.week-tracker-habit:nth-child(4n + 1) {
+  --tracker-bg: #e5f1f8;
+  --tracker-border: #d9eaf3;
+  --tracker-accent: #6f9db8;
+  --tracker-dot: #83b1c7;
+}
+
+.week-tracker-habit:nth-child(4n + 2) {
+  --tracker-bg: #e2f1ee;
+  --tracker-border: #d5eae6;
+  --tracker-accent: #609f98;
+  --tracker-dot: #79b8ae;
+}
+
+.week-tracker-habit:nth-child(4n + 3) {
+  --tracker-bg: #e4f2e8;
+  --tracker-border: #d7eade;
+  --tracker-accent: #6e9f83;
+  --tracker-dot: #84b99a;
+}
+
+.week-tracker-habit:nth-child(4n) {
+  --tracker-bg: #eee9f5;
+  --tracker-border: #e3dcef;
+  --tracker-accent: #8976aa;
+  --tracker-dot: #a18dbf;
+}
+
+.week-tracker-habit-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.week-tracker-habit-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.week-tracker-emoji {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.week-tracker-habit-name strong {
+  overflow: hidden;
+  color: #303448;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.week-tracker-schedule {
+  flex: 0 0 auto;
+  max-width: 48%;
+  overflow: hidden;
+  color: #72798b;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.week-tracker-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  min-width: 0;
+}
+
+.week-tracker-day {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+}
+
+.week-tracker-day-label {
+  color: #7d8494;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.week-tracker-dot {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.76);
+  color: #ffffff;
+}
+
+.week-tracker-dot.is-completed {
+  border-color: var(--tracker-dot);
+  background: var(--tracker-dot);
+  color: #ffffff;
+  box-shadow: 0 2px 5px rgba(65, 91, 110, 0.1);
+}
+
+.week-tracker-dot.is-missed {
+  border-color: rgba(155, 165, 179, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  color: transparent;
+}
+
+.week-tracker-dot.is-unscheduled {
+  border-color: rgba(155, 165, 179, 0.12);
+  background: rgba(255, 255, 255, 0.32);
+  color: transparent;
+}
+
+.week-tracker-empty {
+  padding: 24px 14px;
+  border-radius: 15px;
+  background: #f5f5fa;
+  color: #777d90;
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+@media (min-width: 769px) {
+  .week-card {
+    padding: 22px 18px 18px;
+  }
+
+  .week-tracker-heading {
+    padding-bottom: 18px;
+  }
+
+  .week-tracker-heading h3 {
+    font-size: 25px;
+  }
+
+  .week-tracker-habit {
+    padding: 12px 12px 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .week-card {
+    padding: 18px 14px 15px;
+    border-radius: 22px;
+  }
+
+  .week-tracker-heading {
+    padding: 0 0 17px;
+  }
+
+  .week-tracker-heading h3 {
+    font-size: 24px;
+  }
+
+  .week-tracker-heading p {
+    font-size: 13px;
+  }
+
+  .week-tracker-list {
+    gap: 9px;
+  }
+
+  .week-tracker-habit {
+    gap: 9px;
+    padding: 10px 10px 9px;
+    border-radius: 13px;
+  }
+
+  .week-tracker-habit-name strong {
+    font-size: 10px;
+  }
+
+  .week-tracker-schedule {
+    font-size: 7px;
+  }
+
+  .week-tracker-day-label {
+    font-size: 8px;
+  }
+
+  .week-tracker-dot {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (max-width: 360px) {
+  .week-card {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .week-tracker-habit {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .week-tracker-days {
+    gap: 1px;
+  }
+
+  .week-tracker-dot {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Dark theme keeps the same layout with deeper pastel surfaces. */
+html[data-theme="dark"] .week-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #282440;
+}
+
+html[data-theme="dark"] .week-tracker-heading h3 {
+  color: #f7f5ff;
+}
+
+html[data-theme="dark"] .week-tracker-heading p,
+html[data-theme="dark"] .week-tracker-period {
+  color: #bbb7d1;
+}
+
+html[data-theme="dark"] .week-tracker-habit:nth-child(4n + 1) {
+  --tracker-bg: #2b4355;
+  --tracker-border: #3b596d;
+  --tracker-accent: #9cc8dd;
+  --tracker-dot: #79abc4;
+}
+
+html[data-theme="dark"] .week-tracker-habit:nth-child(4n + 2) {
+  --tracker-bg: #2b4a48;
+  --tracker-border: #3b625d;
+  --tracker-accent: #a2d4ca;
+  --tracker-dot: #75b7aa;
+}
+
+html[data-theme="dark"] .week-tracker-habit:nth-child(4n + 3) {
+  --tracker-bg: #304a3a;
+  --tracker-border: #42664e;
+  --tracker-accent: #afd6b7;
+  --tracker-dot: #82b895;
+}
+
+html[data-theme="dark"] .week-tracker-habit:nth-child(4n) {
+  --tracker-bg: #413653;
+  --tracker-border: #58486e;
+  --tracker-accent: #c8b5e1;
+  --tracker-dot: #a892c6;
+}
+
+html[data-theme="dark"] .week-tracker-habit-name strong {
+  color: #f5f2ff;
+}
+
+html[data-theme="dark"] .week-tracker-schedule,
+html[data-theme="dark"] .week-tracker-day-label {
+  color: #d0cbe3;
+}
+
+html[data-theme="dark"] .week-tracker-emoji {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .week-tracker-dot.is-missed {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .week-tracker-dot.is-unscheduled {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+html[data-theme="dark"] .week-tracker-empty {
+  background: #332f4e;
+  color: #c0bbd7;
+}
