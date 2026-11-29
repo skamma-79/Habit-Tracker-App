@@ -1501,3 +1501,106 @@ html[data-theme="dark"] .today-habit-grid .check-btn.completed {
   background: var(--tile-accent, #84bad1);
   color: #1e2032;
 }
+
+
+
+/* Mobile layout: group each habit and its action buttons into one pastel tile. */
+@media (max-width: 768px) {
+  .today-habit-grid .habit-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 10px 10px;
+    border: 1px solid var(--tile-border, #d5eaf3);
+    border-radius: 19px;
+    background: var(--tile-bg, #e3f2f8);
+  }
+
+  .today-habit-grid .habit-row .habit-card {
+    min-height: 126px;
+    padding: 9px 7px 7px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .today-habit-grid .habit-row .habit-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .today-habit-grid .habit-actions {
+    position: static;
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    transform: none;
+  }
+
+  .today-habit-grid .habit-actions button {
+    display: grid;
+    width: auto;
+    min-width: 0;
+    height: 34px;
+    flex: 1 1 0;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--tile-accent, #729bb7);
+  }
+
+  .today-habit-grid .habit-actions button:hover {
+    transform: translateY(-1px);
+    border-color: #ffffff;
+    background: #ffffff;
+  }
+
+  .today-habit-grid .habit-actions button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 390px) {
+  .today-habit-grid .habit-row {
+    gap: 6px;
+    padding: 10px 8px 8px;
+    border-radius: 17px;
+  }
+
+  .today-habit-grid .habit-row .habit-card {
+    min-height: 116px;
+  }
+
+  .today-habit-grid .habit-actions {
+    gap: 5px;
+  }
+
+  .today-habit-grid .habit-actions button {
+    height: 31px;
+    border-radius: 9px;
+  }
+}
+
+@media (max-width: 768px) {
+  html[data-theme="dark"] .today-habit-grid .habit-actions button {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--tile-accent, #a8dcff);
+  }
+
+  html[data-theme="dark"] .today-habit-grid .habit-actions button:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+}
