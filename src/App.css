@@ -2697,13 +2697,6 @@ html[data-theme="dark"] .overview-stats-grid .stat-card-content h2 {
   color: var(--tile-accent);
 }
 
-.today-habit-grid .habit-row.habit-tone-blue,
-.today-habit-grid .habit-row.habit-tone-rose,
-.today-habit-grid .habit-row.habit-tone-lavender,
-.today-habit-grid .habit-row.habit-tone-mint {
-  --tile-bg: inherit;
-}
-
 .today-habit-grid .habit-row.habit-tone .habit-card {
   border-color: var(--tile-border);
   background: var(--tile-bg);
@@ -2945,4 +2938,62 @@ html[data-theme="dark"] .main-content .quote-card h3 {
 
 html[data-theme="dark"] .main-content .quote-card p {
   color: #6d6684;
+}
+
+
+/* Specific class rules intentionally override the older order-based Today styles. */
+.today-habit-grid .habit-row.habit-tone-blue {
+  --tile-bg: #e3f2f8;
+  --tile-border: #d5eaf3;
+  --tile-accent: #69a5bf;
+  --tile-accent-soft: #c9eaf5;
+}
+
+.today-habit-grid .habit-row.habit-tone-rose {
+  --tile-bg: #fbe9eb;
+  --tile-border: #f5dadd;
+  --tile-accent: #c97f90;
+  --tile-accent-soft: #f7d4dc;
+}
+
+.today-habit-grid .habit-row.habit-tone-lavender {
+  --tile-bg: #f0e7fb;
+  --tile-border: #e7daf6;
+  --tile-accent: #9879c1;
+  --tile-accent-soft: #e4d4f6;
+}
+
+.today-habit-grid .habit-row.habit-tone-mint {
+  --tile-bg: #e3f3e9;
+  --tile-border: #d4eadc;
+  --tile-accent: #72a889;
+  --tile-accent-soft: #c7e8d2;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-blue {
+  --tile-bg: #2b4355;
+  --tile-border: #3b596d;
+  --tile-accent: #9cc8dd;
+  --tile-accent-soft: #3b5b70;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-rose {
+  --tile-bg: #503743;
+  --tile-border: #704d5a;
+  --tile-accent: #e0a6b3;
+  --tile-accent-soft: #6b4554;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-lavender {
+  --tile-bg: #413653;
+  --tile-border: #58486e;
+  --tile-accent: #c8b5e1;
+  --tile-accent-soft: #5a486f;
+}
+
+html[data-theme="dark"] .today-habit-grid .habit-row.habit-tone-mint {
+  --tile-bg: #304a3a;
+  --tile-border: #42664e;
+  --tile-accent: #afd6b7;
+  --tile-accent-soft: #42634d;
 }
