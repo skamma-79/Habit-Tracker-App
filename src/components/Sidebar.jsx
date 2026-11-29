@@ -1,6 +1,11 @@
-
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, ListChecks, ChartNoAxesColumn, Settings } from "lucide-react";
+import {
+  LayoutDashboard,
+  ListChecks,
+  ChartNoAxesColumn,
+  Settings,
+  Sparkles,
+} from "lucide-react";
 
 function Sidebar() {
   const links = [
@@ -11,14 +16,19 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="sidebar">
-      <h2 className="logo">HabitFlow.</h2>
+    <aside className="sidebar" aria-label="Main navigation">
+      <h2 className="logo">
+        <span className="logo-mark" aria-hidden="true">
+          <Sparkles size={20} />
+        </span>
+        <span>HabitFlow</span>
+      </h2>
 
       <nav>
         {links.map(({ name, path, icon: Icon }) => (
-          <NavLink key={path} to={path} end={path === "/"}>
-            <Icon size={19} />
-            {name}
+          <NavLink key={path} to={path} end={path === "/"} aria-label={name}>
+            <Icon size={19} strokeWidth={2.1} />
+            <span>{name}</span>
           </NavLink>
         ))}
       </nav>

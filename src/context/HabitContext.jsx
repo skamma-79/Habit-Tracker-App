@@ -13,7 +13,7 @@ export function HabitProvider({ children }) {
   });
 
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("habitflow-theme") || "dark";
+    return localStorage.getItem("habitflow-theme") || "light";
   });
 
   useEffect(() => {
