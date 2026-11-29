@@ -3,7 +3,7 @@ import { HabitContext } from "../context/HabitContextValue";
 
 function Header() {
   const { user } = useContext(HabitContext);
-  const firstName = user?.trim().split(/\\s+/)[0] || "there";
+  const firstName = user?.trim().split(/\s+/)[0] || "there";
   const initial = firstName.charAt(0).toUpperCase();
 
   return (
