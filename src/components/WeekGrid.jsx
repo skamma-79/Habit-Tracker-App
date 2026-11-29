@@ -1,5 +1,23 @@
-import { Check, X, Minus } from "lucide-react";
+import { Check } from "lucide-react";
 import { getLocalDateKey } from "../utils/streakCalculator";
+
+const weekdayShortNames = {
+  Monday: "Mon",
+  Tuesday: "Tue",
+  Wednesday: "Wed",
+  Thursday: "Thu",
+  Friday: "Fri",
+  Saturday: "Sat",
+  Sunday: "Sun",
+};
+
+function getScheduleLabel(habit) {
+  if (habit.frequency === "Daily") return "Everyday";
+
+  return (habit.selectedDays || [])
+    .map((day) => weekdayShortNames[day] || day.slice(0, 3))
+    .join(", ");
+}
 
 function WeekGrid({ habits = [] }) {
   const today = new Date();
@@ -10,46 +28,63 @@ function WeekGrid({ habits = [] }) {
 
     return {
       key: getLocalDateKey(date),
-      label: date.toLocaleDateString("en-US", { weekday: "short" }),
+      label: weekdayShortNames[weekday],
       weekday,
     };
   });
 
   return (
     <section className="week-card">
-      <div className="section-heading">
-        <h3>7-Day Habit History</h3>
-        <span>Last 7 days</span>
-      </div>
+      <header className="week-tracker-heading">
+        <div>
+          <h3>Track</h3>
+          <p>weekly habits</p>
+        </div>
+        <span className="week-tracker-period">Last 7 days</span>
+      </header>
 
       {habits.length === 0 ? (
-        <p className="muted">Add a habit to see its weekly history.</p>
+        <p className="week-tracker-empty">
+          Add a habit to see your weekly progress here.
+        </p>
       ) : (
-        <div className="week-history">
+        <div className="week-tracker-list">
           {habits.map((habit) => (
-            <div className="week-history-habit" key={habit.id}>
-              <div className="week-history-title">
-                <span>{habit.icon}</span>
-                <strong>{habit.name}</strong>
+            <article className="week-tracker-habit" key={habit.id}>
+              <div className="week-tracker-habit-heading">
+                <div className="week-tracker-habit-name">
+                  <span className="week-tracker-emoji" aria-hidden="true">
+                    {habit.icon}
+                  </span>
+                  <strong>{habit.name}</strong>
+                </div>
+                <span className="week-tracker-schedule">
+                  {getScheduleLabel(habit)}
+                </span>
               </div>
-              <div className="week-grid">
+
+              <div
+                className="week-tracker-days"
+                aria-label={`Last seven days for ${habit.name}`}
+              >
                 {days.map((day) => {
                   const scheduled =
                     habit.frequency === "Daily" ||
                     habit.selectedDays?.includes(day.weekday);
                   const completed = (habit.completionDates || []).includes(day.key);
+                  const status = !scheduled
+                    ? "unscheduled"
+                    : completed
+                      ? "completed"
+                      : "missed";
 
                   return (
-                    <div className="day-box" key={day.key}>
-                      <span>{day.label}</span>
-                      <div
-                        className={
-                          !scheduled
-                            ? "day-not-scheduled"
-                            : completed
-                              ? "day-done"
-                              : "day-missed"
-                        }
+                    <div className="week-tracker-day" key={day.key}>
+                      <span className="week-tracker-day-label">
+                        {day.label}
+                      </span>
+                      <span
+                        className={`week-tracker-dot is-${status}`}
                         title={
                           !scheduled
                             ? "Not scheduled"
@@ -57,20 +92,21 @@ function WeekGrid({ habits = [] }) {
                               ? "Completed"
                               : "Not completed"
                         }
+                        aria-label={
+                          !scheduled
+                            ? "Not scheduled"
+                            : completed
+                              ? "Completed"
+                              : "Not completed"
+                        }
                       >
-                        {!scheduled ? (
-                          <Minus size={14} />
-                        ) : completed ? (
-                          <Check size={15} />
-                        ) : (
-                          <X size={14} />
-                        )}
-                      </div>
+                        {completed && <Check size={10} strokeWidth={3} />}
+                      </span>
                     </div>
                   );
                 })}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}
