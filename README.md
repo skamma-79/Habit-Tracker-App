@@ -91,21 +91,23 @@ The application handles loading and error states while fetching quotes.
 
 ## Screenshots
 
+The screenshots below show the latest HabitFlow interface.
+
 ### Today Dashboard
 
-![Today Dashboard](screenshots/today.png)
+![HabitFlow Today Dashboard](screenshots/today.jpg)
 
 ### My Habits
 
-![My Habits](screenshots/my-habits.png)
+![HabitFlow My Habits](screenshots/my-habits.jpg)
 
 ### Stats
 
-![Stats](screenshots/stats.png)
+![HabitFlow Statistics](screenshots/stats.jpg)
 
 ### Settings
 
-![Settings](screenshots/settings.png)
+![HabitFlow Settings](screenshots/settings.jpg)
 
 ## Live Demo
 
