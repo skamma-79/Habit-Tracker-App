@@ -95,19 +95,19 @@ The screenshots below show the latest HabitFlow interface.
 
 ### Today Dashboard
 
-![HabitFlow Today Dashboard](screenshots/today.jpg)
+![HabitFlow Today Dashboard](screenshots/Today.png.png)
 
 ### My Habits
 
-![HabitFlow My Habits](screenshots/my-habits.jpg)
+![HabitFlow My Habits](screenshots/My%20habit.png.png)
 
 ### Stats
 
-![HabitFlow Statistics](screenshots/stats.jpg)
+![HabitFlow Statistics](screenshots/Stats.png.png)
 
 ### Settings
 
-![HabitFlow Settings](screenshots/settings.jpg)
+![HabitFlow Settings](screenshots/setting.png.png)
 
 ## Live Demo
 
