@@ -31,7 +31,11 @@ function Stats() {
     const percentage = scheduledDays
       ? Math.round((completedDays / scheduledDays) * 100)
       : 0;
-    const { currentStreak, bestStreak } = calculateStreaks(completionDates);
+    const { currentStreak, bestStreak } = calculateStreaks(
+      completionDates,
+      habit.frequency,
+      habit.selectedDays
+    );
 
     return { percentage, completedDays, scheduledDays, currentStreak, bestStreak };
   }

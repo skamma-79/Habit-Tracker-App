@@ -4,8 +4,18 @@ import { ArrowLeft, Check, X, Minus, Flame, Trophy } from "lucide-react";
 
 import { HabitContext } from "../context/HabitContextValue";
 import EmptyState from "../components/EmptyState";
-import { calculateStreaks, getLocalDateKey } from "../utils/streakCalculator";
+import {
+  calculateStreaks,
+  getLocalDateKey,
+  getHabitDayStatus,
+} from "../utils/streakCalculator";
 import { getHabitColorClass } from "../utils/habitColor";
+
+const statusLabels = {
+  completed: "Completed",
+  missed: "Not completed",
+  "not-scheduled": "Not scheduled",
+};
 
 function HabitDetails() {
   const { habitId } = useParams();
@@ -28,30 +38,29 @@ function HabitDetails() {
   }
 
   const completionDates = habit.completionDates || [];
-  const { currentStreak, bestStreak } = calculateStreaks(completionDates);
+  const { currentStreak, bestStreak } = calculateStreaks(
+    completionDates,
+    habit.frequency,
+    habit.selectedDays
+  );
   const today = new Date();
 
   const history = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(today);
     date.setDate(today.getDate() - (6 - index));
-
     const dateKey = getLocalDateKey(date);
-    const weekday = date.toLocaleDateString("en-US", { weekday: "long" });
-    const scheduled =
-      habit.frequency === "Daily" || habit.selectedDays?.includes(weekday);
-    const completed = completionDates.includes(dateKey);
+    const status = getHabitDayStatus(habit, dateKey);
 
     return {
       key: dateKey,
       weekday: date.toLocaleDateString("en-US", { weekday: "short" }),
       date: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
-      scheduled,
-      completed,
+      status,
     };
   });
 
-  const scheduledDays = history.filter((day) => day.scheduled).length;
-  const completedDays = history.filter((day) => day.scheduled && day.completed).length;
+  const scheduledDays = history.filter((day) => day.status !== "not-scheduled").length;
+  const completedDays = history.filter((day) => day.status === "completed").length;
   const completionRate = scheduledDays
     ? Math.round((completedDays / scheduledDays) * 100)
     : 0;
@@ -110,43 +119,28 @@ function HabitDetails() {
         </div>
 
         <div className="habit-details-days">
-          {history.map((day) => (
-            <div className="habit-details-day" key={day.key}>
-              <span className="details-day-name">{day.weekday}</span>
-              <span className="details-day-date">{day.date}</span>
-              <span
-                className={
-                  !day.scheduled
-                    ? "details-day-status not-scheduled"
-                    : day.completed
-                      ? "details-day-status completed"
-                      : "details-day-status missed"
-                }
-                title={
-                  !day.scheduled
-                    ? "Not scheduled"
-                    : day.completed
-                      ? "Completed"
-                      : "Not completed"
-                }
-              >
-                {!day.scheduled ? (
-                  <Minus size={15} />
-                ) : day.completed ? (
-                  <Check size={15} />
-                ) : (
-                  <X size={15} />
-                )}
-              </span>
-              <span className="details-day-label">
-                {!day.scheduled
-                  ? "Not scheduled"
-                  : day.completed
-                    ? "Completed"
-                    : "Not completed"}
-              </span>
-            </div>
-          ))}
+          {history.map((day) => {
+            const StatusIcon = day.status === "completed"
+              ? Check
+              : day.status === "missed"
+                ? X
+                : Minus;
+
+            return (
+              <div className="habit-details-day" key={day.key}>
+                <span className="details-day-name">{day.weekday}</span>
+                <span className="details-day-date">{day.date}</span>
+                <span
+                  className={`details-day-status ${day.status}`}
+                  title={statusLabels[day.status]}
+                  aria-label={`${day.weekday}: ${statusLabels[day.status]}`}
+                >
+                  <StatusIcon size={15} aria-hidden="true" />
+                </span>
+                <span className="details-day-label">{statusLabels[day.status]}</span>
+              </div>
+            );
+          })}
         </div>
 
         <div className="habit-details-legend">

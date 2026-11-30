@@ -1,5 +1,5 @@
-import { Check } from "lucide-react";
-import { getLocalDateKey } from "../utils/streakCalculator";
+import { Check, Minus, X } from "lucide-react";
+import { getLocalDateKey, getHabitDayStatus } from "../utils/streakCalculator";
 import { getHabitColorClass } from "../utils/habitColor";
 
 const weekdayShortNames = {
@@ -10,6 +10,12 @@ const weekdayShortNames = {
   Friday: "Fri",
   Saturday: "Sat",
   Sunday: "Sun",
+};
+
+const statusLabels = {
+  completed: "Completed",
+  missed: "Not completed",
+  "not-scheduled": "Not scheduled",
 };
 
 function getScheduleLabel(habit) {
@@ -30,7 +36,6 @@ function WeekGrid({ habits = [] }) {
     return {
       key: getLocalDateKey(date),
       label: weekdayShortNames[weekday],
-      weekday,
     };
   });
 
@@ -49,67 +54,70 @@ function WeekGrid({ habits = [] }) {
           Add a habit to see your weekly progress here.
         </p>
       ) : (
-        <div className="week-tracker-list">
-          {habits.map((habit) => (
-            <article className={`week-tracker-habit habit-tone ${getHabitColorClass(habit.id)}`} key={habit.id}>
-              <div className="week-tracker-habit-heading">
-                <div className="week-tracker-habit-name">
-                  <span className="week-tracker-emoji" aria-hidden="true">
-                    {habit.icon}
-                  </span>
-                  <strong>{habit.name}</strong>
-                </div>
-                <span className="week-tracker-schedule">
-                  {getScheduleLabel(habit)}
-                </span>
-              </div>
-
-              <div
-                className="week-tracker-days"
-                aria-label={`Last seven days for ${habit.name}`}
+        <>
+          <div className="week-tracker-list">
+            {habits.map((habit) => (
+              <article
+                className={`week-tracker-habit habit-tone ${getHabitColorClass(habit.id)}`}
+                key={habit.id}
               >
-                {days.map((day) => {
-                  const scheduled =
-                    habit.frequency === "Daily" ||
-                    habit.selectedDays?.includes(day.weekday);
-                  const completed = (habit.completionDates || []).includes(day.key);
-                  const status = !scheduled
-                    ? "unscheduled"
-                    : completed
-                      ? "completed"
-                      : "missed";
+                <div className="week-tracker-habit-heading">
+                  <div className="week-tracker-habit-name">
+                    <span className="week-tracker-emoji" aria-hidden="true">
+                      {habit.icon}
+                    </span>
+                    <strong>{habit.name}</strong>
+                  </div>
+                  <span className="week-tracker-schedule">
+                    {getScheduleLabel(habit)}
+                  </span>
+                </div>
 
-                  return (
-                    <div className="week-tracker-day" key={day.key}>
-                      <span className="week-tracker-day-label">
-                        {day.label}
-                      </span>
-                      <span
-                        className={`week-tracker-dot is-${status}`}
-                        title={
-                          !scheduled
-                            ? "Not scheduled"
-                            : completed
-                              ? "Completed"
-                              : "Not completed"
-                        }
-                        aria-label={
-                          !scheduled
-                            ? "Not scheduled"
-                            : completed
-                              ? "Completed"
-                              : "Not completed"
-                        }
-                      >
-                        {completed && <Check size={10} strokeWidth={3} />}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
-          ))}
-        </div>
+                <div
+                  className="week-tracker-days"
+                  aria-label={`Last seven days for ${habit.name}`}
+                >
+                  {days.map((day) => {
+                    const status = getHabitDayStatus(habit, day.key);
+                    const cssStatus = status === "not-scheduled"
+                      ? "unscheduled"
+                      : status;
+                    const StatusIcon = status === "completed"
+                      ? Check
+                      : status === "missed"
+                        ? X
+                        : Minus;
+
+                    return (
+                      <div className="week-tracker-day" key={day.key}>
+                        <span className="week-tracker-day-label">{day.label}</span>
+                        <span
+                          className={`week-tracker-dot is-${cssStatus}`}
+                          title={statusLabels[status]}
+                          aria-label={`${day.label}: ${statusLabels[status]}`}
+                        >
+                          <StatusIcon size={10} strokeWidth={3} aria-hidden="true" />
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="week-tracker-legend" aria-label="History status legend">
+            <span className="week-tracker-legend-item completed">
+              <Check size={13} strokeWidth={3} aria-hidden="true" /> Completed
+            </span>
+            <span className="week-tracker-legend-item missed">
+              <X size={13} strokeWidth={3} aria-hidden="true" /> Not completed
+            </span>
+            <span className="week-tracker-legend-item unscheduled">
+              <Minus size={13} strokeWidth={3} aria-hidden="true" /> Not scheduled
+            </span>
+          </div>
+        </>
       )}
     </section>
   );

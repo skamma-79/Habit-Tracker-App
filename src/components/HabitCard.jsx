@@ -11,7 +11,11 @@ function HabitCard({ habit, onToggle }) {
 
   const isCompleted = completionDates.includes(today);
 
-  const { currentStreak } = calculateStreaks(completionDates);
+  const { currentStreak } = calculateStreaks(
+    completionDates,
+    habit.frequency,
+    habit.selectedDays
+  );
 
   return (
     <div className="habit-card">

@@ -111,7 +111,7 @@ The screenshots below show the latest HabitFlow interface.
 
 ## Live Demo
 
-Add your Vercel deployment URL here.
+[Open HabitFlow](https://habit-tracker-app-rust-five.vercel.app/)
 
 ## GitHub Repository
 
