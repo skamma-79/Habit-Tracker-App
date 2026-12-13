@@ -28,9 +28,10 @@ function getScheduleLabel(habit) {
 
 function WeekGrid({ habits = [] }) {
   const today = new Date();
+  const todayKey = getLocalDateKey(today);
   const days = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(today);
-    date.setDate(today.getDate() - (6 - index));
+    date.setDate(today.getDate() + index);
     const weekday = date.toLocaleDateString("en-US", { weekday: "long" });
 
     return {
@@ -78,7 +79,9 @@ function WeekGrid({ habits = [] }) {
                   aria-label={`Last seven days for ${habit.name}`}
                 >
                   {days.map((day) => {
-                    const status = getHabitDayStatus(habit, day.key);
+                    const status = day.key > todayKey
+                      ? "not-scheduled"
+                      : getHabitDayStatus(habit, day.key);
                     const cssStatus = status === "not-scheduled"
                       ? "unscheduled"
                       : status;
