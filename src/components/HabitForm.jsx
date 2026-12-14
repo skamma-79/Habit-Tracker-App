@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { X } from "lucide-react";
+import { getLocalDateKey } from "../utils/streakCalculator";
 
 const weekdays = [
   "Monday", "Tuesday", "Wednesday",
@@ -33,15 +33,19 @@ function HabitForm({ onSave, onClose, editingHabit }) {
       return;
     }
 
+    // For an existing habit, always keep its original createdAt.
+    // For a new habit, set createdAt to today.
+    const createdAt = editingHabit?.createdAt ?? getLocalDateKey();
+
     onSave({
       id: editingHabit?.id || Date.now(),
       name: name.trim(),
       icon,
       frequency,
       selectedDays: frequency === "Specific Days" ? selectedDays : [],
-      completed: editingHabit?.completed || false,
       completionDates: editingHabit?.completionDates || [],
       archived: editingHabit?.archived || false,
+      createdAt,
     });
 
     onClose();

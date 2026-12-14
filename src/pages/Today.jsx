@@ -13,11 +13,11 @@ import ConfirmModal from "../components/ConfirmModal";
 import EmptyState from "../components/EmptyState";
 import LoadingSkeleton from "../components/LoadingSkeleton";
 import { getRandomQuote } from "../services/quoteService";
-import { getLocalDateKey } from "../utils/streakCalculator";
+import { isHabitScheduledOnDate, parseDateKey } from "../utils/streakCalculator";
 import { getHabitColorClass } from "../utils/habitColor";
 
 function Today() {
-  const { habits, saveHabit, deleteHabit, archiveHabit, toggleHabit } =
+  const { habits, todayKey, saveHabit, deleteHabit, archiveHabit, toggleHabit } =
     useContext(HabitContext);
 
   const [showForm, setShowForm] = useState(false);
@@ -50,16 +50,13 @@ function Today() {
     };
   }, []);
 
-  const today = getLocalDateKey();
-  const todayWeekday = new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-  });
+  // Use todayKey from context so the page updates after midnight.
+  const today = todayKey;
+  const todayDate = parseDateKey(today);
 
   const activeHabits = habits.filter((habit) => !habit.archived);
   const todayHabits = activeHabits.filter(
-    (habit) =>
-      habit.frequency === "Daily" ||
-      habit.selectedDays?.includes(todayWeekday)
+    (habit) => isHabitScheduledOnDate(habit, todayDate)
   );
 
   const completed = todayHabits.filter((habit) =>
@@ -88,7 +85,7 @@ function Today() {
         <section className="overview-summary-heading" aria-labelledby="overview-title">
           <div>
             <span className="overview-summary-eyebrow">YOUR DAILY PROGRESS</span>
-            <h1 id="overview-title">Today's Overview</h1>
+            <h1 id="overview-title">Today&apos;s Overview</h1>
             <p>Every small win moves you forward.</p>
           </div>
           <span className="overview-summary-mark" aria-hidden="true">✦</span>
@@ -127,7 +124,7 @@ function Today() {
 
       <section className="today-section">
         <div className="section-heading">
-          <h2>Today's Habits</h2>
+          <h2>Today&apos;s Habits</h2>
           <button
             className="add-btn"
             onClick={() => {
@@ -197,7 +194,7 @@ function Today() {
       {habitToDelete && (
         <ConfirmModal
           title="Delete this habit?"
-          message={`“${habitToDelete.name}” and its completion history will be permanently deleted.`}
+          message={`"${habitToDelete.name}" and its completion history will be permanently deleted.`}
           confirmLabel="Delete habit"
           onCancel={() => setHabitToDelete(null)}
           onConfirm={confirmDelete}

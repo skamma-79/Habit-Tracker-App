@@ -26,19 +26,23 @@ function getScheduleLabel(habit) {
     .join(", ");
 }
 
-function WeekGrid({ habits = [] }) {
-  const today = new Date();
-  const todayKey = getLocalDateKey(today);
-  const days = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(today);
-    date.setDate(today.getDate() + index);
-    const weekday = date.toLocaleDateString("en-US", { weekday: "long" });
+/**
+ * Returns the last 7 days ending today, oldest first.
+ * Each entry has { key, label } where label is the short weekday name.
+ */
+function getLast7Days() {
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    const key = getLocalDateKey(d);
+    const weekday = d.toLocaleDateString("en-US", { weekday: "long" });
 
-    return {
-      key: getLocalDateKey(date),
-      label: weekdayShortNames[weekday],
-    };
+    return { key, label: weekdayShortNames[weekday] ?? weekday.slice(0, 3) };
   });
+}
+
+function WeekGrid({ habits = [] }) {
+  const days = getLast7Days();
 
   return (
     <section className="week-card">
@@ -79,9 +83,7 @@ function WeekGrid({ habits = [] }) {
                   aria-label={`Last seven days for ${habit.name}`}
                 >
                   {days.map((day) => {
-                    const status = day.key > todayKey
-                      ? "not-scheduled"
-                      : getHabitDayStatus(habit, day.key);
+                    const status = getHabitDayStatus(habit, day.key);
                     const cssStatus = status === "not-scheduled"
                       ? "unscheduled"
                       : status;

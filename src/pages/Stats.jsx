@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { HabitContext } from "../context/HabitContextValue";
 import EmptyState from "../components/EmptyState";
-import { calculateStreaks, getLocalDateKey } from "../utils/streakCalculator";
+import { calculateStreaks, getHabitPeriodStats } from "../utils/streakCalculator";
 import { getHabitColorClass } from "../utils/habitColor";
 
 function Stats() {
@@ -9,30 +9,11 @@ function Stats() {
   const [period, setPeriod] = useState(7);
 
   function getHabitStats(habit) {
-    const today = new Date();
-    const completionDates = habit.completionDates || [];
-    let scheduledDays = 0;
-    let completedDays = 0;
+    const { scheduledDays, completedDays, percentage } =
+      getHabitPeriodStats(habit, period);
 
-    for (let i = 0; i < period; i++) {
-      const date = new Date(today);
-      date.setDate(today.getDate() - i);
-      const dateKey = getLocalDateKey(date);
-      const weekday = date.toLocaleDateString("en-US", { weekday: "long" });
-      const isScheduled =
-        habit.frequency === "Daily" || habit.selectedDays?.includes(weekday);
-
-      if (isScheduled) {
-        scheduledDays++;
-        if (completionDates.includes(dateKey)) completedDays++;
-      }
-    }
-
-    const percentage = scheduledDays
-      ? Math.round((completedDays / scheduledDays) * 100)
-      : 0;
     const { currentStreak, bestStreak } = calculateStreaks(
-      completionDates,
+      habit.completionDates || [],
       habit.frequency,
       habit.selectedDays
     );
@@ -84,7 +65,7 @@ function Stats() {
                 </div>
 
                 <p className="muted">
-                  {stats.completedDays} / {stats.scheduledDays} days completed
+                  {stats.completedDays} / {period} days completed
                 </p>
 
                 <div className="stats-streaks">

@@ -6,7 +6,7 @@ export function getLocalDateKey(date = new Date()) {
   return year + "-" + month + "-" + day;
 }
 
-function parseDateKey(dateKey) {
+export function parseDateKey(dateKey) {
   if (typeof dateKey !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
     return null;
   }
@@ -34,10 +34,37 @@ export function isHabitScheduledOnDate(habit, date) {
   return selectedDays.includes(weekday);
 }
 
+/** Returns the habit's start date key: createdAt if valid, else today. */
+export function getHabitStartKey(habit) {
+  if (typeof habit.createdAt === "string" && parseDateKey(habit.createdAt)) {
+    return habit.createdAt;
+  }
+
+  return getLocalDateKey();
+}
+
+/**
+ * Returns the status of a habit on a given date key.
+ *
+ * Order of precedence:
+ *   1. Invalid date or future date → "not-scheduled"
+ *   2. Not scheduled on that weekday  → "not-scheduled"
+ *   3. Completed                      → "completed"
+ *   4. Before the habit's start date  → "not-scheduled"
+ *   5. Otherwise                      → "missed"
+ */
 export function getHabitDayStatus(habit, dateKey) {
+  const todayKey = getLocalDateKey();
+
+  // 1. Invalid or future
   const date = parseDateKey(dateKey);
 
-  if (!date || !isHabitScheduledOnDate(habit, date)) {
+  if (!date || dateKey > todayKey) {
+    return "not-scheduled";
+  }
+
+  // 2. Not on this weekday's schedule
+  if (!isHabitScheduledOnDate(habit, date)) {
     return "not-scheduled";
   }
 
@@ -45,7 +72,66 @@ export function getHabitDayStatus(habit, dateKey) {
     ? habit.completionDates
     : [];
 
-  return completionDates.includes(dateKey) ? "completed" : "missed";
+  // 3. Completed
+  if (completionDates.includes(dateKey)) {
+    return "completed";
+  }
+
+  // 4. Before the habit existed
+  const startKey = getHabitStartKey(habit);
+
+  if (dateKey < startKey) {
+    return "not-scheduled";
+  }
+
+  // 5. Scheduled day that was missed
+  return "missed";
+}
+
+/**
+ * Returns an array of `days` date keys ending today (oldest first).
+ */
+export function getRecentDateKeys(days) {
+  const todayKey = getLocalDateKey();
+  const result = [];
+
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    result.push(getLocalDateKey(d));
+  }
+
+  // Defensive: ensure today is last (clock skew guard)
+  if (result[result.length - 1] !== todayKey) {
+    result.push(todayKey);
+  }
+
+  return result;
+}
+
+/**
+ * Computes stats for a habit over the last `days` days.
+ *
+ * Returns:
+ *   history        – array of { key, status } for each day
+ *   scheduledDays  – count of days that are not "not-scheduled"
+ *   completedDays  – count of "completed" days
+ *   percentage     – Math.round(completedDays / scheduledDays * 100), or 0
+ */
+export function getHabitPeriodStats(habit, days) {
+  const dateKeys = getRecentDateKeys(days);
+  const history = dateKeys.map((key) => ({
+    key,
+    status: getHabitDayStatus(habit, key),
+  }));
+
+  const scheduledDays = history.filter((d) => d.status !== "not-scheduled").length;
+  const completedDays = history.filter((d) => d.status === "completed").length;
+  const percentage = scheduledDays
+    ? Math.round((completedDays / scheduledDays) * 100)
+    : 0;
+
+  return { history, scheduledDays, completedDays, percentage };
 }
 
 function getPreviousScheduledDateKey(dateKey, habit) {

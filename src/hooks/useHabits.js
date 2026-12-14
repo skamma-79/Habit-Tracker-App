@@ -1,48 +1,61 @@
 import { useEffect, useState } from "react";
-import { getLocalDateKey } from "../utils/streakCalculator";
+import { getLocalDateKey, parseDateKey } from "../utils/streakCalculator";
 
-const createDefaultHabits = () => [
-  {
-    id: 1,
-    name: "Morning Exercise",
-    icon: "🏃",
-    frequency: "Daily",
-    selectedDays: [],
-    completed: false,
-    completionDates: [],
-    archived: false,
-  },
-  {
-    id: 2,
-    name: "Read Books",
-    icon: "📚",
-    frequency: "Daily",
-    selectedDays: [],
-    completed: false,
-    completionDates: [],
-    archived: false,
-  },
-  {
-    id: 3,
-    name: "Drink Water",
-    icon: "💧",
-    frequency: "Daily",
-    selectedDays: [],
-    completed: false,
-    completionDates: [],
-    archived: false,
-  },
-  {
-    id: 4,
-    name: "Learn Coding",
-    icon: "💻",
-    frequency: "Daily",
-    selectedDays: [],
-    completed: false,
-    completionDates: [],
-    archived: false,
-  },
-];
+const createDefaultHabits = () => {
+  const today = getLocalDateKey();
+
+  return [
+    {
+      id: 1,
+      name: "Morning Exercise",
+      icon: "🏃",
+      frequency: "Daily",
+      selectedDays: [],
+      completionDates: [],
+      archived: false,
+      createdAt: today,
+    },
+    {
+      id: 2,
+      name: "Read Books",
+      icon: "📚",
+      frequency: "Daily",
+      selectedDays: [],
+      completionDates: [],
+      archived: false,
+      createdAt: today,
+    },
+    {
+      id: 3,
+      name: "Drink Water",
+      icon: "💧",
+      frequency: "Daily",
+      selectedDays: [],
+      completionDates: [],
+      archived: false,
+      createdAt: today,
+    },
+    {
+      id: 4,
+      name: "Learn Coding",
+      icon: "💻",
+      frequency: "Daily",
+      selectedDays: [],
+      completionDates: [],
+      archived: false,
+      createdAt: today,
+    },
+  ];
+};
+
+function cleanCompletionDates(raw) {
+  const valid = Array.isArray(raw)
+    ? raw.filter((d) => typeof d === "string" && parseDateKey(d) !== null)
+    : [];
+
+  // Deduplicate and sort ascending
+  return [...new Set(valid)].sort();
+}
 
 function getInitialHabits() {
   const today = getLocalDateKey();
@@ -58,18 +71,24 @@ function getInitialHabits() {
     }
 
     return parsedHabits.map((habit) => {
-      const completionDates = Array.isArray(habit.completionDates)
-        ? habit.completionDates
-        : habit.completed
-          ? [today]
-          : [];
+      const completionDates = cleanCompletionDates(habit.completionDates);
+
+      // Resolve createdAt: use stored value if valid, else earliest completion, else today
+      let createdAt = habit.createdAt;
+
+      if (typeof createdAt !== "string" || parseDateKey(createdAt) === null) {
+        createdAt = completionDates.length > 0 ? completionDates[0] : today;
+      }
+
+      const { completed: _removed, ...habitWithoutCompleted } = habit;
+      void _removed;
 
       return {
-        ...habit,
+        ...habitWithoutCompleted,
         selectedDays: Array.isArray(habit.selectedDays) ? habit.selectedDays : [],
         completionDates,
-        completed: completionDates.includes(today),
         archived: Boolean(habit.archived),
+        createdAt,
       };
     });
   } catch {

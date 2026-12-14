@@ -6,8 +6,7 @@ import { HabitContext } from "../context/HabitContextValue";
 import EmptyState from "../components/EmptyState";
 import {
   calculateStreaks,
-  getLocalDateKey,
-  getHabitDayStatus,
+  getHabitPeriodStats,
 } from "../utils/streakCalculator";
 import { getHabitColorClass } from "../utils/habitColor";
 
@@ -43,27 +42,23 @@ function HabitDetails() {
     habit.frequency,
     habit.selectedDays
   );
-  const today = new Date();
 
-  const history = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(today);
-    date.setDate(today.getDate() - (6 - index));
-    const dateKey = getLocalDateKey(date);
-    const status = getHabitDayStatus(habit, dateKey);
+  // Use the shared period-stats helper so logic is consistent with Stats.jsx.
+  const { history, scheduledDays, completedDays, percentage: completionRate } =
+    getHabitPeriodStats(habit, 7);
+
+  // Build display rows from the shared history array.
+  const historyRows = history.map(({ key, status }) => {
+    const [year, month, day] = key.split("-").map(Number);
+    const d = new Date(year, month - 1, day, 12);
 
     return {
-      key: dateKey,
-      weekday: date.toLocaleDateString("en-US", { weekday: "short" }),
-      date: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      key,
+      weekday: d.toLocaleDateString("en-US", { weekday: "short" }),
+      date: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
       status,
     };
   });
-
-  const scheduledDays = history.filter((day) => day.status !== "not-scheduled").length;
-  const completedDays = history.filter((day) => day.status === "completed").length;
-  const completionRate = scheduledDays
-    ? Math.round((completedDays / scheduledDays) * 100)
-    : 0;
 
   return (
     <section className={`habit-details-page habit-tone ${getHabitColorClass(habit.id)}`}>
@@ -119,7 +114,7 @@ function HabitDetails() {
         </div>
 
         <div className="habit-details-days">
-          {history.map((day) => {
+          {historyRows.map((day) => {
             const StatusIcon = day.status === "completed"
               ? Check
               : day.status === "missed"
